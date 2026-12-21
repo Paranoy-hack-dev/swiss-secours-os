@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' blob: data:; media-src 'self' blob:; manifest-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Swiss Secours OS</title>
 <meta name="description" content="Application suisse de premiers secours en 5 langues : décrivez ce qui se passe, l'appli propose la bonne fiche. Numéros d'urgence suisses, rythme RCP, heures pour les secours, fiche médicale chiffrée. Fonctionne sans Internet une fois installée.">
@@ -14,7 +15,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Secours OS">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="claude:search" content="Swiss Secours OS : appli suisse d'urgence en cinq langues (français, allemand, italien, anglais, romanche), présentée comme un système d'exploitation de téléphone rouge, avec drapeau suisse et gros bouton 112. Un bilan rapide en trois questions (réagit, respire, saigne) mène directement aux gestes, et la recherche, à taper ou à dicter, trouve la fiche illustrée selon les symptômes. Numéros suisses avec confirmation, lampe avec le flash, métronome de massage cardiaque, heures notées pour les secours et fiche médicale chiffrée.">
 <style>
 /* Polices Barlow (licence SIL OFL, voir fonts/OFL.txt), enregistrées avec l'appli pour marcher hors ligne */
 @font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -157,6 +157,9 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .ri b{display:block;font-size:18px;line-height:1.2}.ri small{display:block;color:var(--soft);font-size:14px;line-height:1.35;margin-top:2px}
 .ri i{font-style:normal;font-size:26px;color:var(--soft)}
 .rnone{margin:4px 6px 10px;font-weight:600}
+.pubc{display:grid;gap:2px;margin:8px 0}.pubnow{font-weight:700;margin:6px 0}
+.pubprev{margin:10px 0;padding:12px 14px;border:2px solid #c8102e;border-radius:16px;background:var(--panel)}.pubprev ul{margin:6px 0 12px;padding-left:20px;display:grid;gap:4px}.pubprev li b{margin-right:6px}.pubprev i{color:var(--soft)}
+.pvl{display:grid;gap:12px}.pvl section{padding:14px 16px;border-radius:16px;background:var(--panel)}.pvl h4{margin:0 0 4px;font:700 20px/1.2 "Barlow Semi Condensed",sans-serif}.pvl p{margin:0}
 .motq{margin:4px 0 28px;padding:22px 24px;border-left:6px solid var(--cc2);border-radius:0 20px 20px 0;background:var(--panel);font:700 clamp(23px,4.2vw,32px)/1.3 "Barlow Semi Condensed",sans-serif}
 .bsafe{margin:0 0 18px;padding:10px 14px;border-radius:14px;background:var(--panel);font-weight:600}
 .bstep{margin:0;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
@@ -385,6 +388,7 @@ metro:'<path d="M18 6h12l8 36H10z"/><path d="M24 34 33 12"/><circle class="f" cx
 carte:'<rect x="4" y="10" width="40" height="30" rx="4"/><path d="M14 19v10M9 24h10"/><path d="M26 20h12M26 26h12M26 32h8"/>',
 alarme:'<path class="f" d="M14 31a10 10 0 0 1 20 0z"/><path d="M9 35h30M24 35v8M17 43h14M24 6v6M9 12l4 4M39 12l-4 4M5 24h5M38 24h5"/>',
 motiv:'<path d="M24 27s-8-5-8-10.5a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2C32 22 24 27 24 27z"/><path d="M5 30c3 0 5 1.5 7 4l3 3h11a3 3 0 0 0 0-6h-6M26 34l9-6a3 3 0 0 1 4 4.5L30 40H14"/>',
+cadenas:'<rect x="10" y="21" width="28" height="21" rx="4"/><path d="M16 21v-6a8 8 0 0 1 16 0v6M24 29v5"/>',
 sac:'<path d="M16 14v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4"/><rect x="5" y="14" width="38" height="28" rx="5"/><path d="M24 21v14M17 28h14"/>'
 };
 </script>
@@ -400,7 +404,7 @@ const APPS=[
 ['bilan','sante','bilan',['samu','urg'],1],['arret-cardiaque','sante','coeur',['samu','urg']],['infarctus','sante','infarct',['samu','urg']],['respiration','sante','poumons',['samu','urg']],['etouffement','sante','gorge',['samu','urg']],['hemorragie','sante','goutte',['samu','urg']],['brulure','sante','robinet',['samu','urg']],['avc','sante','tete',['samu','urg']],['inconscient','sante','pls',['samu','urg']],['convulsions','sante','convul',['samu','urg']],['allergie','sante','stylo',['samu','urg']],['traumatisme','sante','os',['samu','rega']],
 ['incendie','risques','flamme',['pompiers','urg']],['inondation','risques','crue',['pompiers','urg']],['seisme','risques','seisme',['pompiers','urg']],['tempete','risques','orage',['pompiers','urg']],['canicule','risques','soleil',['samu','urg']],['alarme','risques','alarme',null],['attaque','risques','bouclier',['police','urg']],
 ['gaz','maison','gaz',['pompiers','urg']],['monoxyde','maison','co',['samu','pompiers']],['electrisation','maison','eclair',['samu','pompiers']],['intoxication','maison','flacon',['antipoison','samu']],['coupure','maison','ampoule',null],
-['numeros','outils','tel',null,1],['passer-alerte','outils','bulle',['urg']],['lampe','outils','lampe',null,1],['sirene','outils','porte',null,1],['rythme-rcp','outils','metro',null,1],['fiche','outils','carte',null,1],['kit','outils','sac',null,1],['motivation','outils','motiv',null,1]
+['numeros','outils','tel',null,1],['passer-alerte','outils','bulle',['urg']],['lampe','outils','lampe',null,1],['sirene','outils','porte',null,1],['rythme-rcp','outils','metro',null,1],['fiche','outils','carte',null,1],['kit','outils','sac',null,1],['motivation','outils','motiv',null,1],['confidentialite','outils','cadenas',null,1]
 ].map(([id,c,g,call,t])=>({id,c,g,call,t}));
 /* Numéros suisses */
 const R={samu:'144',pompiers:'118',police:'117',urg:'112',antipoison:'145',rega:'1414'};
@@ -717,24 +721,34 @@ const dec=(key,iv,ct)=>CR.decrypt({name:'AES-GCM',iv},key,ct);
 let ITR=ITER,KEY=null,SALT=null,DATA=null,LT=null,LAST=0,WQ=Promise.resolve(),ON_LOCK=null;
 const vault=()=>{const v=ld('sos.vault',null);return v&&v.ct&&v.iv&&v.salt?v:null};
 async function writeVault(key,salt,json,iter=ITER){const{iv,ct}=await enc(key,new TextEncoder().encode(json));localStorage.setItem('sos.vault',JSON.stringify({v:1,alg:'AES-GCM-256/PBKDF2-SHA256',iter,salt:b64(salt),iv:b64(iv),ct:b64(ct)}))}
-function pubSync(){try{if(DATA&&DATA.pub){const o={};PUB.forEach(k=>{const x=(DATA.f[k]||'').trim();if(x)o[k]=x});sv('sos.pub',o)}else localStorage.removeItem('sos.pub')}catch(e){}}
+/* Infos visibles sans code : seulement les champs cochés (DATA.pub = liste), copiés en clair dans sos.pub */
+let PUBMIG=false;
+const pubList=p=>Array.isArray(p)?PUB.filter(k=>p.includes(k)):[];
+function pubSync(){try{const o={};if(DATA)pubList(DATA.pub).forEach(k=>{const x=(DATA.f[k]||'').trim();if(x)o[k]=x});if(Object.keys(o).length)sv('sos.pub',o);else localStorage.removeItem('sos.pub')}catch(e){}}
 function persist(){if(!KEY)return WQ;touch();pubSync();const k=KEY,sl=SALT,it=ITR,j=JSON.stringify(DATA);return WQ=WQ.then(()=>writeVault(k,sl,j,it)).catch(()=>{})}
 function touch(){LAST=Date.now();clearTimeout(LT);LT=setTimeout(autoLock,LOCKMS)}
-function lockNow(){KEY=null;SALT=null;DATA=null;clearTimeout(LT)}
+/* URL des photos déchiffrées : libérées à la fermeture de la visionneuse, au changement d'onglet et au verrouillage */
+let PURLS=[],VURL=null;
+function viewerClose(){const w=$('viewer');if(w){w.hidden=true;$('vimg').removeAttribute('src')}if(VURL){URL.revokeObjectURL(VURL);VURL=null}}
+function freeThumbs(){PURLS.forEach(u=>URL.revokeObjectURL(u));PURLS=[];document.querySelectorAll('section.docs').forEach(x=>x.remove())}
+function freePhotos(){viewerClose();freeThumbs()}
+function lockNow(){KEY=null;SALT=null;DATA=null;clearTimeout(LT);freePhotos()}
 function autoLock(){if(!KEY)return;lockNow();if(ON_LOCK)ON_LOCK()}
 async function unlockV(code){
   const v=vault();if(!v)return false;
   const salt=unb64(v.salt),key=await derive(code,salt,v.iter||ITER);
   let pt;try{pt=await dec(key,unb64(v.iv),unb64(v.ct))}catch(e){return false}
   const d=JSON.parse(new TextDecoder().decode(pt));
-  KEY=key;SALT=salt;ITR=v.iter||ITER;DATA={f:d&&typeof d.f==='object'&&d.f?d.f:{},pub:!!(d&&d.pub)};touch();
+  /* Ancienne option unique (pub:true) : les 7 champs restent cochés, avec un message */
+  const old=d&&d.pub===true;PUBMIG=old;
+  KEY=key;SALT=salt;ITR=v.iter||ITER;DATA={f:d&&typeof d.f==='object'&&d.f?d.f:{},pub:old?PUB.slice():pubList(d&&d.pub)};touch();
   await migrateDocs();return true;
 }
-async function createV(code,pub){
+async function createV(code){
   const salt=rnd(16),key=await derive(code,salt,ITER),old=ld('sos.fiche',{});
   const f={};KEYS.forEach(k=>{if(typeof old[k]==='string'&&old[k].trim())f[k]=old[k]});
-  await writeVault(key,salt,JSON.stringify({f,pub:!!pub}));
-  KEY=key;SALT=salt;ITR=ITER;DATA={f,pub:!!pub};touch();pubSync();
+  await writeVault(key,salt,JSON.stringify({f,pub:[]}));
+  KEY=key;SALT=salt;ITR=ITER;DATA={f,pub:[]};touch();pubSync();
   await migrateDocs();
   localStorage.removeItem('sos.fiche');
 }
@@ -761,9 +775,9 @@ function cardHTML(v,pub){
   return`<article class="card${pub?' pubc':''}"><header><span>${pub?T.Z.pubTitle:F.show}</span>${pub?'':`<h4>${e('nom')||'—'}</h4><p>${[e('naissance'),e('langues')].filter(Boolean).join(' · ')}</p>`}${e('sang')?`<div class="blood"><small>${F.f.sang}</small><b>${e('sang')}</b></div>`:''}</header>${e('allergies')?`<div class="alert"><small>${F.f.allergies}</small><p>${e('allergies')}</p></div>`:''}${rows?`<dl>${rows}</dl>`:''}${ppl?`<div class="ct">${ppl}</div>`:''}</article>`;
 }
 const LOCKI='<svg class="g" width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="21" width="30" height="21" rx="4"/><path d="M16 21v-6a8 8 0 0 1 16 0v6"/></svg>';
-const secInfo=()=>`<details class="sec"><summary>${T.Z.secT}</summary><ul>${T.Z.secInfo.map(x=>`<li>${x}</li>`).join('')}</ul></details>`;
+const secInfo=()=>`<details class="sec"><summary>${T.Z.secT}</summary><ul>${T.Z.secInfo.map(x=>`<li>${x}</li>`).join('')}</ul><button class="lnk" type="button" data-open="confidentialite">${T.apps.confidentialite.n} →</button></details>`;
 async function shrink(file,max=1600){
-  let img;try{img=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+  let img;try{img=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){img=await new Promise((res,rej)=>{const i=new Image();const u=URL.createObjectURL(file);i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=e=>{URL.revokeObjectURL(u);rej(e)};i.src=u})}
   const sc=Math.min(1,max/Math.max(img.width,img.height)),cv=document.createElement('canvas');
   cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
   return new Promise(r=>cv.toBlob(r,'image/jpeg',.85))}
@@ -851,11 +865,11 @@ fiche(el){
   /* 1. Première fois : choisir un code (la fiche existante est chiffrée puis effacée en clair) */
   if(!vault()){
     const old=ld('sos.fiche',{}),hasOld=KEYS.some(k=>typeof old[k]==='string'&&old[k].trim());
-    el.innerHTML=`<section class="vault"><h3>${LOCKI}<span>${Z.setTitle}</span></h3><p>${Z.setTxt}</p>${hasOld?`<p class="hint">${Z.migrate}</p>`:''}<form class="form vform" id="vs" novalidate><label for="v1">${Z.code}<input id="v1" type="password" autocomplete="new-password" minlength="6" required></label><label for="v2">${Z.code2}<input id="v2" type="password" autocomplete="new-password" required></label><p class="hint">${Z.strong}</p><p class="warn">${Z.noRecover}</p><label class="opt" for="vp"><input type="checkbox" id="vp"> ${Z.pubToggle}</label><p class="hint">${Z.pubNote}</p><button class="btn main" id="vgo" type="submit">${LOCKI} ${Z.setBtn}</button><p class="status" id="vst" role="status"></p></form>${secInfo()}</section>`;
+    el.innerHTML=`<section class="vault"><h3>${LOCKI}<span>${Z.setTitle}</span></h3><p>${Z.setTxt}</p>${hasOld?`<p class="hint">${Z.migrate}</p>`:''}<form class="form vform" id="vs" novalidate><label for="v1">${Z.code}<input id="v1" type="password" autocomplete="new-password" minlength="6" required></label><label for="v2">${Z.code2}<input id="v2" type="password" autocomplete="new-password" required></label><p class="hint">${Z.strong}</p><p class="warn">${Z.noRecover}</p><p class="hint">${Z.pubLater}</p><button class="btn main" id="vgo" type="submit">${LOCKI} ${Z.setBtn}</button><p class="status" id="vst" role="status"></p></form>${secInfo()}</section>`;
     $('vs').onsubmit=async e=>{e.preventDefault();const a=$('v1').value,b=$('v2').value,st=x=>txt('vst',x);
       if(a.length<6){st(Z.tooShort);$('v1').focus();return}if(a!==b){st(Z.mismatch);$('v2').focus();return}
       st(Z.busy);$('vgo').disabled=true;
-      try{await createV(a,$('vp').checked)}catch(x){lockNow();st(Z.err);$('vgo').disabled=false;return}
+      try{await createV(a)}catch(x){lockNow();st(Z.err);$('vgo').disabled=false;return}
       TOOLS.fiche(el);el.querySelector('.seg [aria-selected=true]')?.focus()};
     return;
   }
@@ -876,9 +890,10 @@ fiche(el){
   }
   /* 3. Ouverte : carte, saisie, photos de documents */
   const v=DATA.f;let tab=0,msg='';
+  if(PUBMIG){PUBMIG=false;msg=Z.pubMig;persist()}
   const has=()=>KEYS.some(k=>(v[k]||'').trim());
   const save=()=>persist();
-  const draw=()=>{el.innerHTML=`<div class="vbar"><span>${LOCKI}<small>${Z.secShort}</small></span><button class="btn sm" id="vl" type="button">${Z.lock}</button></div><div class="seg" role="tablist">${F.tabs.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===tab}" data-tab="${i}">${x}</button>`).join('')}</div><div id="fv"></div>`;[card,edit,photos][tab]($('fv'))};
+  const draw=()=>{freePhotos();el.innerHTML=`<div class="vbar"><span>${LOCKI}<small>${Z.secShort}</small></span><button class="btn sm" id="vl" type="button">${Z.lock}</button></div><div class="seg" role="tablist">${F.tabs.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===tab}" data-tab="${i}">${x}</button>`).join('')}</div><div id="fv"></div>`;[card,edit,photos][tab]($('fv'))};
   el.onclick=e=>{if(e.target.closest('#vl')){lockNow();TOOLS.fiche(el);$('vc')?.focus();return}const b=e.target.closest('[data-tab]');if(b){tab=+b.dataset.tab;draw();el.querySelector(`.seg [data-tab="${tab}"]`)?.focus()}};
   /* Vue carte, à montrer aux secours */
   function card(c){
@@ -889,26 +904,37 @@ fiche(el){
   }
   async function docs(c){
     let list=[];try{list=await docsAll()}catch(e){return}
-    if(!list.length||!c.isConnected)return;
+    if(!list.length||!c.isConnected||!KEY)return;
+    freeThumbs();
     const s=document.createElement('section');s.className='docs';
     s.innerHTML=`<h3>${F.docs}</h3><div class="thumbs">${list.map((d,i)=>`<div class="th"><button type="button" class="thv" data-i="${i}" aria-label="${F.docs} ${i+1}"><img alt=""></button><button type="button" class="thx" data-d="${i}">${F.del}</button></div>`).join('')}</div>`;
-    const urls=list.map(d=>URL.createObjectURL(d.blob));
+    const urls=list.map(d=>URL.createObjectURL(d.blob));PURLS.push(...urls);
     s.querySelectorAll('img').forEach((im,i)=>im.src=urls[i]);
     s.onclick=async ev=>{const a=ev.target.closest('.thv'),d=ev.target.closest('.thx');
-      if(a){$('vimg').src=urls[+a.dataset.i];txt('vx',F.close);$('viewer').hidden=false;$('vx').focus()}
+      if(a){viewerClose();VURL=URL.createObjectURL(list[+a.dataset.i].blob);$('vimg').src=VURL;txt('vx',F.close);$('viewer').hidden=false;$('vx').focus()}
       if(d){if(d.dataset.ok){await docsDel(list[+d.dataset.d].id).catch(()=>{});draw()}else{d.dataset.ok=1;d.textContent=F.delOk}}};
     c.appendChild(s);
   }
   /* Saisie à la main */
   function edit(c){
     c.innerHTML=`<p class="hint">${Z.saved}</p><form class="form" id="ff">${FS.map(([s,ks])=>`<fieldset><legend>${F.sec[s]}</legend><div class="fg">${ks.map(k=>{const w=WIDE.includes(k);return`<label class="${w?'w':''}" for="f-${k}">${F.f[k]}${w?`<textarea id="f-${k}" rows="2"></textarea>`:`<input id="f-${k}" type="text" autocomplete="off">`}</label>`}).join('')}</div></fieldset>`).join('')}</form>
-    <fieldset class="form"><legend>${Z.secT}</legend><label class="opt" for="vp"><input type="checkbox" id="vp"${DATA.pub?' checked':''}> ${Z.pubToggle}</label><p class="hint">${Z.pubNote}</p>
+    <fieldset class="form pubf" id="pf"><legend>${Z.pubT}</legend><p class="hint">${Z.pubIntro}</p><p class="pubnow" id="pnow"></p><div class="pubc">${PUB.map(k=>`<label class="opt" for="p-${k}"><input type="checkbox" id="p-${k}" data-k="${k}"> ${F.f[k]}</label>`).join('')}</div><div class="pubprev" id="pprev" hidden></div><p class="status" id="pst" role="status"></p></fieldset>
+    <fieldset class="form"><legend>${Z.secT}</legend>
     <form class="vform" id="vk" novalidate><h4>${Z.chg}</h4><label for="k1">${Z.code}<input id="k1" type="password" autocomplete="new-password" required></label><label for="k2">${Z.code2}<input id="k2" type="password" autocomplete="new-password" required></label><p class="hint">${Z.strong}</p><button class="btn" id="kgo" type="submit">${Z.chg}</button><p class="status" id="kst" role="status"></p></form>${secInfo()}</fieldset>
     <div class="row"><button class="btn" id="fx" type="button">${T.t.ficheClear}</button></div>`;
     KEYS.forEach(k=>{$('f-'+k).value=v[k]||''});
     $('ff').onsubmit=e=>e.preventDefault();
-    $('ff').oninput=e=>{v[e.target.id.slice(2)]=e.target.value;save()};
-    $('vp').onchange=e=>{DATA.pub=e.target.checked;save()};
+    $('ff').oninput=e=>{v[e.target.id.slice(2)]=e.target.value;save();if(!$('pprev').hidden)prev()};
+    const sel=()=>PUB.filter(k=>$('p-'+k).checked),same=(a,b)=>a.length===b.length&&a.every(k=>b.includes(k));
+    const boxes=()=>PUB.forEach(k=>{$('p-'+k).checked=DATA.pub.includes(k)});
+    const now=()=>txt('pnow',DATA.pub.length?Z.pubNow.replace('{l}',DATA.pub.map(k=>F.f[k]).join(', ')):Z.pubNone);
+    const prev=()=>{const s=sel(),b=$('pprev');if(same(s,DATA.pub)){b.hidden=true;b.innerHTML='';return}
+      b.innerHTML=(s.length?`<p class="warn">${Z.pubWarn}</p><ul>${s.map(k=>{const x=(v[k]||'').trim();return`<li><b>${F.f[k]}</b>${x?esc(x):`<i>${Z.pubEmpty}</i>`}</li>`}).join('')}</ul>`:`<p class="warn">${Z.pubWarnNone}</p>`)+`<div class="row"><button class="btn main" id="pok" type="button">${Z.pubOk}</button><button class="btn" id="pno" type="button">${Z.pubNo}</button></div>`;
+      b.hidden=false;
+      $('pok').onclick=()=>{DATA.pub=s;save();b.hidden=true;b.innerHTML='';now();txt('pst',Z.pubDone)};
+      $('pno').onclick=()=>{boxes();b.hidden=true;b.innerHTML='';txt('pst','')}};
+    $('pf').onchange=e=>{if(e.target.dataset.k){txt('pst','');prev()}};
+    boxes();now();
     $('vk').onsubmit=async e=>{e.preventDefault();const a=$('k1').value,b=$('k2').value,st=x=>txt('kst',x);
       if(a.length<6){st(Z.tooShort);return}if(a!==b){st(Z.mismatch);return}
       st(Z.busy);$('kgo').disabled=true;
@@ -928,6 +954,9 @@ fiche(el){
     docs(c);
   }
   draw();
+},
+confidentialite(el){
+  el.innerHTML=`<div class="pvl">${T.PV.map(x=>{const[t,d]=x.split('|');return`<section><h4>${t}</h4><p>${d}</p></section>`}).join('')}</div>`;
 },
 motivation(el){
   const M=T.M;
@@ -959,7 +988,8 @@ function start(d){
   $('cgo').addEventListener('click',()=>setTimeout(()=>{$('cfm').hidden=true},800));
   $('langs').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b||b.dataset.l===lang)return;lang=b.dataset.l;sv('sos.lang',lang);applyLang();$('langs').querySelector(`[data-l="${lang}"]`).focus()});
   $('back').onclick=()=>close();
-  $('vx').onclick=()=>{$('viewer').hidden=true;$('vimg').removeAttribute('src')};
+  document.addEventListener('click',e=>{const g=e.target.closest('[data-open]');if(g){e.preventDefault();open(g.dataset.open)}});
+  $('vx').onclick=viewerClose;
   addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('cfm').hidden)$('cno').click();else if(!$('viewer').hidden)$('vx').click();else if($('flash').classList.contains('on'))$('flashX').click();else if(state.app)close()}});
   $('instB').onclick=async()=>{const d=DEFER;if(!d)return;DEFER=null;try{d.prompt();await d.userChoice}catch(e){}inst()};
   $('instX').onclick=()=>{sv('sos.inst',true);inst()};

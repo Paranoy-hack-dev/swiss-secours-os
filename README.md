@@ -31,12 +31,24 @@ Une fois ouverte une première fois, l'appli fonctionne **sans Internet**.
 
 ## Vie privée
 
+Ces points se lisent aussi dans l'appli, même hors ligne : **Outils → Confidentialité**.
+
 - Tout reste sur le téléphone : rien n'est envoyé sur Internet, pas de compte, pas de statistiques, pas de publicité.
 - Seule exception, si on l'utilise : la **dictée** passe par le service de reconnaissance vocale du téléphone (Google ou Apple), qui peut envoyer la voix sur Internet. Le micro du clavier fait de même. La fiche médicale n'est jamais dictée ni envoyée.
 - La **lampe** demande l'accès à l'appareil photo seulement pour allumer le flash : aucune image n'est prise ni enregistrée.
 - La fiche médicale et les photos de documents sont chiffrées sur le téléphone (AES-GCM 256 bits, clé tirée du code par PBKDF2-SHA256, 600 000 tours). Le code n'est enregistré nulle part : **s'il est oublié, la fiche ne peut pas être récupérée.**
-- Option : la personne peut choisir de laisser visibles sans code quelques infos vitales pour les secours (groupe sanguin, allergies…). Ces infos-là ne sont alors pas chiffrées.
+- Option : la personne peut choisir, **case par case**, les infos vitales que les secours pourront lire sans code (groupe sanguin, allergies, traitements, antécédents, implants, personnes à prévenir). Rien n'est coché au départ, et l'appli montre la liste exacte de ce qui sera visible avant de valider. Ces infos-là ne sont pas chiffrées : n'importe qui tenant le téléphone peut les lire.
+- Les photos de documents ne sont déchiffrées que pour être affichées, et effacées de la mémoire de la page dès qu'on ferme la visionneuse, qu'on change d'onglet ou qu'on verrouille la fiche.
 - Aucun système n'est impossible à pirater : un code long (une petite phrase) est bien plus sûr que 6 chiffres, et le téléphone lui-même doit être verrouillé.
+
+### Politique de sécurité du contenu
+
+`index.html` contient une règle de sécurité (balise `Content-Security-Policy`). Elle interdit à la page de se connecter au réseau en arrière-plan (`connect-src 'none'`), de charger des scripts, images ou polices venus d'un autre site, et d'envoyer des formulaires. C'est une protection en plus : le code échappe déjà tout ce que la personne tape.
+
+Limites connues :
+
+- la règle doit autoriser `'unsafe-inline'` pour les scripts et les styles, parce que tout le code de l'appli est écrit directement dans `index.html`. Pour s'en passer, il faudrait sortir le code dans des fichiers `.js` et `.css` séparés ;
+- une règle de ce type n'empêche pas une page de changer d'adresse : elle réduit les risques, elle ne les supprime pas.
 
 ## Pour les développeurs
 
