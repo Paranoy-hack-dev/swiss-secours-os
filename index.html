@@ -147,8 +147,17 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 @media(min-width:701px){.qkb{flex-direction:row;align-items:center;gap:12px}.fcb{position:static;margin-left:auto}}
 .pro{display:flex;gap:8px;align-items:flex-start;margin:0 0 16px;font-size:14.5px;line-height:1.35;font-weight:500}.pro svg{flex:none;margin-top:1px}
 /* Version de test, non officielle : rappelé sur l'accueil et en haut de chaque fiche tant que le contenu n'est pas validé */
-.beta{display:flex;gap:8px;align-items:flex-start;margin:-8px 0 16px;font-size:14.5px;line-height:1.35;font-weight:500}
-.tst{flex:none;padding:1px 7px;border-radius:6px;background:#fff;color:#c4101f;font:800 12px/1.5 Barlow,sans-serif;letter-spacing:.04em;margin-top:1px}
+.tst{flex:none;padding:1px 7px;border-radius:6px;background:#fff;color:#c4101f;font:800 12px/1.5 Barlow,sans-serif;letter-spacing:.04em}
+.tstrip{display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:repeating-linear-gradient(-45deg,#1b1214 0 16px,#33262a 16px 32px);color:#fff;font:800 17px/1.15 "Barlow Semi Condensed",sans-serif;letter-spacing:.03em;text-transform:uppercase;text-align:center}
+.tstrip .tst{font-size:14px;padding:2px 8px}
+.tstrip+.bar{padding-top:10px}
+.beta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;margin:0 0 18px;padding:13px 15px;border-radius:18px;background:#1b1214;color:#fff;border:2px dashed rgba(255,255,255,.6)}
+.beta .tst{grid-row:span 2;font-size:15px;padding:4px 9px;margin-top:2px}
+.beta strong{font:800 clamp(20px,2.4vw,24px)/1.1 "Barlow Semi Condensed",sans-serif}
+.beta span{font-size:15.5px;line-height:1.35;opacity:.92}
+.hero .beta{margin:16px 0 0;max-width:36em}
+.hd .tst{font-size:13px;padding:3px 8px}
+@media(max-width:360px){.tstrip{font-size:15px;gap:8px}.tstrip .tst{font-size:12px}}
 .swiss{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);color:#fff;border-radius:99px;padding:4px 13px 4px 5px;font-weight:600;font-size:14px;margin:0 0 16px}
 .swiss .flag{width:22px;height:22px}
 .search.mic input{padding-right:62px}.search.mic input:not(:placeholder-shown){padding-right:106px}
@@ -323,6 +332,7 @@ details.sec ul{margin:4px 0 0;padding-left:20px;color:var(--soft);display:grid;g
     <g fill="#000" opacity=".16"><path d="M0 800V640h70v-40h50v60h40V560h80v90h30v-50h60v110h50V590h30v-30h40v30h30v120h60v-80h80v100h40V600h70v-40h30v40h40v170h40v-90h60v60h50V590h90v120h40v-70h60v160z"/></g>
     <g fill="#fff" opacity=".1"><rect x="100" y="680" width="8" height="10"/><rect x="190" y="600" width="8" height="10"/><rect x="210" y="640" width="8" height="10"/><rect x="420" y="620" width="8" height="10"/><rect x="560" y="680" width="8" height="10"/><rect x="720" y="610" width="8" height="10"/><rect x="740" y="650" width="8" height="10"/><rect x="980" y="620" width="8" height="10"/><rect x="1000" y="700" width="8" height="10"/></g>
   </svg>
+  <div class="tstrip" id="tstrip"><b class="tst">TEST</b><span id="tstripT"></span></div>
   <div class="bar"><b class="brand"><svg class="flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#da291c"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg>Secours OS CH</b><span><span class="langs" id="langs" role="group" aria-label="Langue"></span></span></div>
   <div class="wrap">
     <div class="top">
@@ -332,7 +342,7 @@ details.sec ul{margin:4px 0 0;padding-left:20px;color:var(--soft);display:grid;g
           <button class="qkb fcard" id="fcard" type="button"><span class="fci"><svg class="g" width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="M14 20h6M17 17v6M26 19h10M26 25h10M12 31h24"/></svg></span><span class="fct"><b id="fcT"></b><small id="fcS"></small></span><span class="fcb" id="fcB" hidden></span></button>
         </div>
         <p class="pro" id="pro"><svg class="g" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span id="proT"></span></p>
-        <p class="beta" id="beta"><b class="tst" id="tstB">TEST</b><span id="betaT"></span></p>
+        <p class="beta" id="beta"><b class="tst" id="tstB">TEST</b><strong id="betaH"></strong><span id="betaT"></span></p>
         <p class="swiss"><svg class="flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#da291c"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg><span id="swissT">Numéros d'urgence suisses</span></p>
         <h1 id="hq">Que se passe-t-il&nbsp;?</h1>
         <div class="search">
@@ -357,7 +367,7 @@ details.sec ul{margin:4px 0 0;padding-left:20px;color:var(--soft);display:grid;g
 </div>
 
 <section id="win" role="dialog" aria-modal="true" aria-labelledby="wt">
-  <div class="hd"><button id="back" type="button" aria-label="Retour à l'accueil"><svg class="g" viewBox="0 0 24 24" width="22" height="22" style="stroke-width:2.6"><path d="M15 5l-7 7 7 7"/></svg><span id="backT">Accueil</span></button><h2 id="wt"></h2></div>
+  <div class="hd"><button id="back" type="button" aria-label="Retour à l'accueil"><svg class="g" viewBox="0 0 24 24" width="22" height="22" style="stroke-width:2.6"><path d="M15 5l-7 7 7 7"/></svg><span id="backT">Accueil</span></button><h2 id="wt"></h2><b class="tst" id="wtst">TEST</b></div>
   <div id="wc"></div>
 </section>
 <div id="cfm" hidden role="dialog" aria-modal="true" aria-labelledby="cq"><div class="cbox"><p class="cflag"><svg class="flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#da291c"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg><span id="cl"></span></p><p class="cq" id="cq"></p><p class="cn" id="cn"></p><div class="cbtn"><a id="cgo" href="#"><svg class="g" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path class="f" d="M14 5c2-1 4 0 5 2l3 7c1 2 0 4-1 5l-3 2c2 5 6 9 11 11l2-3c1-1 3-2 5-1l7 3c2 1 3 3 2 5l-2 5c-1 2-3 3-5 3C21 44 4 27 4 10c0-2 1-4 3-5z"/></svg><span id="cgoT">Appeler</span></a><button id="cno" type="button">Annuler</button></div></div></div>
@@ -531,7 +541,7 @@ function dock(){
 }
 /* Tuiles de l'accueil : bilan rapide et fiche médicale (à la place de l'heure) */
 function fcard(){
-  txt('bilT',T.apps.bilan.n);txt('bilS',T.B.tile);txt('proT',T.PR.home);txt('tstB',T.BETA.tag);txt('betaT',T.BETA.home);
+  txt('bilT',T.apps.bilan.n);txt('bilS',T.B.tile);txt('proT',T.PR.home);txt('tstB',T.BETA.tag);txt('betaH',T.BETA.title);txt('betaT',T.BETA.home);txt('tstripT',T.BETA.title);
   const H=T.H,pub=ld('sos.pub',null),sang=pub&&typeof pub.sang==='string'?pub.sang.trim():'';
   txt('fcT',T.apps.fiche.n);txt('fcS',ld('sos.vault',null)?H.ready:H.empty);
   const b=$('fcB');b.hidden=!sang;b.innerHTML=sang?`<small>${T.F.f.sang}</small>${esc(sang.slice(0,8))}`:'';
@@ -589,7 +599,7 @@ function open(id,push=true){
   w.style.setProperty('--cc',HC[a.c]);w.style.setProperty('--cc2',`var(--${a.c})`);
   $('wt').textContent=x.n;
   const sm=id==='bilan';
-  $('wc').innerHTML=`<div class="hero${sm?' sm':''}"><div class="wrap">${sm?'':art(a)}<div><h1>${x.n}</h1><p>${a.t?T.sub[id]:x.s}</p>${a.call?`<div class="calls">${callBtns(a.call)}</div><p class="prox"><svg class="g" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>${T.PR.fiche}</span></p><p class="prox"><b class="tst">${T.BETA.tag}</b><span>${T.BETA.fiche}</span></p>`:''}</div></div></div><div class="body">${a.t?'<div class="tool" id="tool"></div>':(JR[id]?'<section class="jr" id="jr"></section>':'')+steps(x)}</div>`;
+  $('wc').innerHTML=`<div class="hero${sm?' sm':''}"><div class="wrap">${sm?'':art(a)}<div><h1>${x.n}</h1><p>${a.t?T.sub[id]:x.s}</p>${a.call?`<div class="calls">${callBtns(a.call)}</div><p class="prox"><svg class="g" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>${T.PR.fiche}</span></p><p class="beta"><b class="tst">${T.BETA.tag}</b><strong>${T.BETA.title}</strong><span>${T.BETA.fiche}</span></p>`:''}</div></div></div><div class="body">${a.t?'<div class="tool" id="tool"></div>':(JR[id]?'<section class="jr" id="jr"></section>':'')+steps(x)}</div>`;
   if(a.t)TOOLS[id]($('tool'));else if(JR[id])stopTool=journal($('jr'),id);
   w.classList.add('on');$('home').inert=true;
   if(push){w.scrollTop=0;$('back').focus({preventScroll:true})}
