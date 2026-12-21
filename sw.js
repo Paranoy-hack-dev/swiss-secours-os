@@ -1,6 +1,6 @@
 /* Swiss Secours OS : met toute l'appli en mémoire pour qu'elle marche sans Internet.
    À chaque mise en ligne d'une nouvelle version, changer VERSION pour que les téléphones la récupèrent. */
-const VERSION='2026-12-21-3';
+const VERSION='2026-12-21-4';
 const CACHE='swiss-secours-os-'+VERSION;
 const FILES=['./','index.html','manifest.webmanifest',
   'lang/fr.js','lang/de.js','lang/it.js','lang/en.js','lang/rm.js',
