@@ -11,11 +11,12 @@ En français, allemand, italien, anglais et romanche.
 
 ## Ce que fait l'appli
 
-- **Recherche par symptômes** : on décrit avec ses mots ce qui se passe (« mal à la poitrine », « il ne respire plus », « chest pain »…) et l'appli propose les bonnes fiches, dans les 5 langues, même avec des fautes de frappe.
+- **Recherche par symptômes**, à taper ou à dicter : on décrit avec ses mots ce qui se passe (« mal à la poitrine », « il ne respire plus », « chest pain »…) et l'appli propose les bonnes fiches, dans les 5 langues, même avec des fautes de frappe.
 - **30 fiches illustrées** étape par étape : arrêt cardiaque, douleur à la poitrine, AVC, étouffement, hémorragie, brûlure, incendie, fuite de gaz…
 - **Heures pour les secours** : des boutons notent l'heure de chaque geste (secours appelés, massage commencé, garrot posé…), avec des minuteurs (crise de convulsions, refroidissement d'une brûlure) et le rythme du massage cardiaque.
 - **Numéros d'urgence suisses** avec confirmation avant l'appel.
-- **Lampe, sirène, rythme RCP, liste de provisions.**
+- **Lampe avec le flash du téléphone** (et signal SOS en morse), sirène, rythme RCP, liste de provisions.
+- **Brûlures par degré** : que faire selon la gravité (1er, 2e, 3e degré) et quand appeler le 144.
 - **Fiche médicale chiffrée** : protégée par un code choisi par la personne.
 
 ## Installer l'appli sur son téléphone
@@ -30,6 +31,8 @@ Une fois ouverte une première fois, l'appli fonctionne **sans Internet**.
 ## Vie privée
 
 - Tout reste sur le téléphone : rien n'est envoyé sur Internet, pas de compte, pas de statistiques, pas de publicité.
+- Seule exception, si on l'utilise : la **dictée** passe par le service de reconnaissance vocale du téléphone (Google ou Apple), qui peut envoyer la voix sur Internet. Le micro du clavier fait de même. La fiche médicale n'est jamais dictée ni envoyée.
+- La **lampe** demande l'accès à l'appareil photo seulement pour allumer le flash : aucune image n'est prise ni enregistrée.
 - La fiche médicale et les photos de documents sont chiffrées sur le téléphone (AES-GCM 256 bits, clé tirée du code par PBKDF2-SHA256, 600 000 tours). Le code n'est enregistré nulle part : **s'il est oublié, la fiche ne peut pas être récupérée.**
 - Option : la personne peut choisir de laisser visibles sans code quelques infos vitales pour les secours (groupe sanguin, allergies…). Ces infos-là ne sont alors pas chiffrées.
 - Aucun système n'est impossible à pirater : un code long (une petite phrase) est bien plus sûr que 6 chiffres, et le téléphone lui-même doit être verrouillé.

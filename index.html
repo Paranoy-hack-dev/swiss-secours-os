@@ -49,14 +49,12 @@ svg.g .f{fill:currentColor;stroke:none}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));font-weight:600;font-size:14px;padding-top:max(10px,env(safe-area-inset-top))}
 .bar b{font-family:"Barlow Semi Condensed";font-weight:800;letter-spacing:.02em;font-size:16px}
 .bar span{display:flex;gap:10px;align-items:center}
-.langs{display:flex;gap:2px;background:rgba(0,0,0,.24);border-radius:99px;padding:3px}.langs button{min-width:42px;min-height:40px;border:0;border-radius:99px;background:none;color:#fff;font:700 14px Barlow,sans-serif}.langs button[aria-pressed=true]{background:#fff;color:#8f0a16}@media(max-width:480px){#hh{display:none}.langs button{min-width:38px}}
+.langs{display:flex;gap:2px;background:rgba(0,0,0,.24);border-radius:99px;padding:3px}.langs button{min-width:42px;min-height:40px;border:0;border-radius:99px;background:none;color:#fff;font:700 14px Barlow,sans-serif}.langs button[aria-pressed=true]{background:#fff;color:#8f0a16}@media(max-width:480px){.langs button{min-width:38px}}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
 .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;padding-block:clamp(20px,5vw,56px) clamp(16px,3vw,32px)}
-.clock{font:300 clamp(64px,13vw,132px)/.9 "Barlow Semi Condensed",sans-serif;letter-spacing:-.02em}
-.date{font-size:18px;opacity:.9;margin:6px 0 18px}.date::first-letter{text-transform:uppercase}
 .top h1{font-size:clamp(28px,4vw,40px);font-weight:700;margin-bottom:12px}
 .search{position:relative}
-.search input{width:100%;height:56px;border:0;border-radius:18px;padding:0 54px 0 50px;font-size:17px;background:rgba(255,255,255,.96);color:#1b1214;box-shadow:0 10px 30px rgba(60,0,8,.25)}
+.search input{width:100%;height:60px;border:0;border-radius:18px;padding:0 54px 0 50px;font-size:17px;background:rgba(255,255,255,.96);color:#1b1214;box-shadow:0 10px 30px rgba(60,0,8,.25)}
 .search input::placeholder{color:#7b6a6c}
 .search svg{position:absolute;left:16px;top:16px;width:24px;height:24px;color:#8f0a16}
 .sos{justify-self:center;display:grid;place-items:center;text-align:center;text-decoration:none;width:min(100%,260px);aspect-ratio:1;border-radius:50%;background:var(--yel);color:#1b1214;box-shadow:0 0 0 14px rgba(255,212,0,.25),0 0 0 30px rgba(255,212,0,.12),0 18px 40px rgba(40,0,0,.45);position:relative}
@@ -133,10 +131,21 @@ ol.steps span{color:var(--soft)}
 .flag{width:22px;height:22px;flex:none;border-radius:5px}
 .brand{display:flex;align-items:center;gap:8px;white-space:nowrap}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
-@media(max-width:480px){.brand{font-size:14px!important;gap:6px}.langs button{min-width:36px}.sos{width:min(56vw,200px)}}@media(max-width:390px){.bar{gap:6px;padding-inline:10px}.brand{font-size:13px!important}.brand .flag{width:16px;height:16px}.langs button{min-width:31px;font-size:13px}}@media(max-width:340px){.brand{font-size:12px!important;gap:4px}.langs button{min-width:28px;padding:0 2px}}.brand .flag{box-shadow:0 0 0 2px #fff}
+@media(max-width:480px){.brand{font-size:14px!important;gap:6px}.langs button{min-width:36px}.sos{width:min(45vw,164px)}}@media(max-width:390px){.bar{gap:6px;padding-inline:10px}.brand{font-size:13px!important}.brand .flag{width:16px;height:16px}.langs button{min-width:31px;font-size:13px}}@media(max-width:340px){.brand{font-size:12px!important;gap:4px}.langs button{min-width:28px;padding:0 2px}}.brand .flag{box-shadow:0 0 0 2px #fff}
+.fcard{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 16px;padding:12px 14px;border:0;border-radius:20px;background:#fff;color:#1b1214;text-align:left;box-shadow:0 10px 30px rgba(60,0,8,.25)}
+.fci{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#c8102e;color:#fff}
+.fct{flex:1}.fct b{display:block;font:700 20px/1.15 "Barlow Semi Condensed",sans-serif}.fct small{display:block;color:#5d4c4f;font-size:14px;line-height:1.3;margin-top:2px}
+.fcb{flex:none;border-radius:12px;padding:4px 10px;background:#c8102e;color:#fff;font:800 20px/1.1 "Barlow Semi Condensed",sans-serif;text-align:center}.fcb small{display:block;font:600 11px Barlow,sans-serif;opacity:.9}
+.fcard i{font-style:normal;font-size:28px;color:#8f0a16}
 .swiss{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1b1214;border-radius:99px;padding:5px 14px 5px 6px;font-weight:700;font-size:15px;margin:0 0 16px}
 .swiss .flag{width:24px;height:24px}
-#qx{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;border-radius:12px;background:none;color:#8f0a16;font-size:28px;line-height:1}
+.search.mic input{padding-right:62px}.search.mic input:not(:placeholder-shown){padding-right:106px}
+#qm{position:absolute;right:6px;top:6px;width:48px;height:48px;border:0;border-radius:14px;background:#8f0a16;color:#fff;display:grid;place-items:center}#qm[hidden]{display:none}
+#qm svg{position:static;color:inherit;width:24px;height:24px}
+#qm.on{background:#ffd400;color:#1b1214;animation:blink 1s infinite alternate}
+.search.mic #qx{right:58px}
+.qv{margin:8px 4px 0;font-weight:700;font-size:15px;color:var(--yel)}.qv:empty{display:none}
+#qx{position:absolute;right:6px;top:8px;width:44px;height:44px;border:0;border-radius:12px;background:none;color:#8f0a16;font-size:28px;line-height:1}
 .qh{font-size:15px;line-height:1.4;margin:10px 4px 0;opacity:.95}
 #res{margin-top:12px;background:var(--bg);color:var(--ink);border-radius:22px;padding:12px;box-shadow:0 10px 30px rgba(60,0,8,.3)}
 .rh{margin:2px 6px 8px;font-weight:700;color:var(--soft);font-size:14px}
@@ -145,7 +154,15 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .ri b{display:block;font-size:18px;line-height:1.2}.ri small{display:block;color:var(--soft);font-size:14px;line-height:1.35;margin-top:2px}
 .ri i{font-style:normal;font-size:26px;color:var(--soft)}
 .rnone{margin:4px 6px 10px;font-weight:600}
-.qex{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;margin:10px 0 0;padding:2px 0 6px;-webkit-overflow-scrolling:touch}.qex::-webkit-scrollbar{display:none}
+.lv{margin:28px 0}.lvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.lvg article{border-radius:18px;overflow:hidden;background:var(--panel);border:2px solid var(--lvc)}
+.lvg h4{margin:0;padding:10px 14px;background:var(--lvc);color:var(--lvt);font:800 20px/1.15 "Barlow Semi Condensed",sans-serif}
+.lvg p{margin:0;padding:8px 14px 10px}.lvg p+p{padding-top:0}.lvg small{display:block;font-weight:700;color:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.lv1{--lvc:#ffd400;--lvt:#1b1214}.lv2{--lvc:#ea7a0c;--lvt:#1b1214}.lv3{--lvc:#8f0a16;--lvt:#fff}
+.callbox{margin:24px 0;padding:16px;border-radius:20px;background:var(--panel);border-left:6px solid #c8102e}.callbox h3{margin-top:0!important}
+.callbox ul{margin:0 0 14px;padding-left:20px;display:grid;gap:6px;font-weight:600}.callbox .rcall{margin:0}
+.qex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;padding:2px 0 6px}.qex::-webkit-scrollbar{display:none}
+.top .qex b{display:none}
 .qex b{flex:none;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
 .qex button{flex:none;min-height:42px;padding:0 15px;border-radius:99px;border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
 #res .qex{flex-wrap:wrap;overflow:visible;margin:0 6px 12px}#res .qex b{width:100%;color:var(--soft)}
@@ -176,6 +193,7 @@ legend{font:700 22px "Barlow Semi Condensed",sans-serif;color:var(--cc2);padding
 .seg [aria-selected=true]{background:var(--bg);color:var(--cc2);box-shadow:0 1px 4px rgba(0,0,0,.18)}
 .hint{font-size:15px;color:var(--soft);margin:4px 0}
 .status{font-weight:700;margin:4px 0;min-height:1.4em}
+#lst:empty{display:none}#lst{margin:12px 0 0;font-size:18px}
 .empty{padding:22px;border-radius:20px;background:var(--panel);text-align:center}.empty .row{justify-content:center}
 .card{border-radius:22px;overflow:hidden;border:2px solid #c8102e;background:var(--bg)}
 .card header{position:relative;background:#c8102e;color:#fff;padding:16px 18px;padding-right:130px;min-height:96px}
@@ -264,7 +282,7 @@ details.sec ul{margin:4px 0 0;padding-left:20px;color:var(--soft);display:grid;g
 .pubc{margin-bottom:16px}.pubc header{min-height:72px}
 @media(max-width:700px){
 .top{grid-template-columns:minmax(0,1fr)}
-.sos{width:min(64vw,220px);order:-1;margin:10px 0 18px}
+.sos{width:min(45vw,164px);order:-1;margin:4px 0 12px}
 .hero .wrap{grid-template-columns:minmax(0,1fr)}
 .art{max-width:220px}
 }
@@ -279,20 +297,21 @@ details.sec ul{margin:4px 0 0;padding-left:20px;color:var(--soft);display:grid;g
     <g fill="#000" opacity=".22"><path d="M0 800V640h70v-40h50v60h40V560h80v90h30v-50h60v110h50V590h30v-30h40v30h30v120h60v-80h80v100h40V600h70v-40h30v40h40v170h40v-90h60v60h50V590h90v120h40v-70h60v160z"/></g>
     <g fill="#ffd400" opacity=".5"><rect x="100" y="680" width="8" height="10"/><rect x="190" y="600" width="8" height="10"/><rect x="210" y="640" width="8" height="10"/><rect x="420" y="620" width="8" height="10"/><rect x="560" y="680" width="8" height="10"/><rect x="720" y="610" width="8" height="10"/><rect x="740" y="650" width="8" height="10"/><rect x="980" y="620" width="8" height="10"/><rect x="1000" y="700" width="8" height="10"/></g>
   </svg>
-  <div class="bar"><b class="brand"><svg class="flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#da291c"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg>Swiss Secours OS</b><span><span class="langs" id="langs" role="group" aria-label="Langue"></span><span id="hh">--:--</span></span></div>
+  <div class="bar"><b class="brand"><svg class="flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#da291c"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg>Swiss Secours OS</b><span><span class="langs" id="langs" role="group" aria-label="Langue"></span></span></div>
   <div class="wrap">
     <div class="top">
       <div>
-        <div class="clock" id="clock">--:--</div>
-        <div class="date" id="date"></div>
+        <button class="fcard" id="fcard" type="button"><span class="fci"><svg class="g" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="M14 20h6M17 17v6M26 19h10M26 25h10M12 31h24"/></svg></span><span class="fct"><b id="fcT"></b><small id="fcS"></small></span><span class="fcb" id="fcB" hidden></span><i aria-hidden="true">›</i></button>
         <p class="swiss"><svg class="flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#da291c"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg><span id="swissT">Numéros d'urgence suisses</span></p>
         <h1 id="hq">Que se passe-t-il&nbsp;?</h1>
         <div class="search">
           <svg class="g" viewBox="0 0 24 24" style="stroke-width:2.5"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
           <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Décrivez ce qui se passe…" aria-label="Rechercher une situation d'urgence" aria-describedby="qh">
           <button id="qx" type="button" hidden aria-label="Annuler">×</button>
+          <button id="qm" type="button" hidden aria-pressed="false"><svg class="g" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="stroke-width:2.2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></button>
         </div>
         <p class="qh" id="qh"></p>
+        <p class="qv" id="qv" role="status"></p>
         <div class="qex" id="qex"></div>
         <div class="inst" id="inst" hidden><svg class="g" width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M24 14v14M18 23l6 6 6-6M21 38h6"/></svg><p id="instT"></p><button class="instb" id="instB" type="button" hidden></button><button class="instx" id="instX" type="button">×</button></div>
         <div id="res" hidden></div>
@@ -355,7 +374,7 @@ sac:'<path d="M16 14v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4"/><rect x="5" y="14" wi
 <script src="lang/rm.js"></script>
 <script>
 /* Structure des applis (les textes sont dans lang/*.js) */
-const CATS=['sante','risques','maison','outils'];
+const CATS=['sante','outils','risques','maison'];
 const APPS=[
 ['arret-cardiaque','sante','coeur',['samu','urg']],['infarctus','sante','infarct',['samu','urg']],['respiration','sante','poumons',['samu','urg']],['etouffement','sante','gorge',['samu','urg']],['hemorragie','sante','goutte',['samu','urg']],['brulure','sante','robinet',['samu','urg']],['avc','sante','tete',['samu','urg']],['inconscient','sante','pls',['samu','urg']],['convulsions','sante','convul',['samu','urg']],['allergie','sante','stylo',['samu','urg']],['traumatisme','sante','os',['samu','rega']],
 ['incendie','risques','flamme',['pompiers','urg']],['inondation','risques','crue',['pompiers','urg']],['seisme','risques','seisme',['pompiers','urg']],['tempete','risques','orage',['pompiers','urg']],['canicule','risques','soleil',['samu','urg']],['alarme','risques','alarme',null],['attaque','risques','bouclier',['police','urg']],
@@ -471,10 +490,25 @@ function dock(){
   $('dock').innerHTML=DOCK.map((n,i)=>`<a href="${tel(n)}"><strong>${n}</strong><span>${T.ui.dock[i]}</span></a>`).join('');
   $('dock').setAttribute('aria-label',T.ui.dockAria);
 }
-function tick(){
-  const d=new Date(),t=d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'});
-  $('clock').textContent=t;$('hh').textContent=t;
-  $('date').textContent=T.days?`${T.days[d.getDay()]}, ${d.getDate()} ${T.months[d.getMonth()]}`:d.toLocaleDateString(T.code,{weekday:'long',day:'numeric',month:'long'});
+/* Raccourci vers la fiche médicale (à la place de l'heure) */
+function fcard(){
+  const H=T.H,pub=ld('sos.pub',null),sang=pub&&typeof pub.sang==='string'?pub.sang.trim():'';
+  txt('fcT',T.apps.fiche.n);txt('fcS',ld('sos.vault',null)?H.ready:H.empty);
+  const b=$('fcB');b.hidden=!sang;b.innerHTML=sang?`<small>${T.F.f.sang}</small>${esc(sang.slice(0,8))}`:'';
+}
+/* Dictée : reconnaissance vocale du téléphone (le micro du clavier marche aussi) */
+const SPR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let REC=null;
+function dictate(){
+  const V=T.V;if(REC){try{REC.stop()}catch(e){}return}
+  let r;try{r=new SPR()}catch(e){txt('qv',V.err);return}
+  REC=r;r.lang={fr:'fr-CH',de:'de-CH',it:'it-CH',en:'en-GB',rm:'de-CH'}[lang]||'fr-CH';r.interimResults=true;r.maxAlternatives=1;r.continuous=false;
+  const base=state.q.trim(),b=$('qm');
+  const set=on=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?V.stop:V.mic)};
+  r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;state.q=(base?base+' ':'')+t.trim();$('q').value=state.q;txt('qv','');home()};
+  r.onerror=e=>{const c=e&&e.error;txt('qv',c==='not-allowed'||c==='service-not-allowed'?V.denied:c==='network'?V.net:c==='aborted'?'':V.err)};
+  r.onend=()=>{REC=null;set(false);if($('qv').textContent===V.listen)txt('qv','')};
+  try{r.start();set(true);txt('qv',V.listen)}catch(e){REC=null;set(false);txt('qv',V.err)}
 }
 /* Installation sur le téléphone */
 let DEFER=null;
@@ -494,7 +528,8 @@ function applyLang(){
   $('back').setAttribute('aria-label',u.back);$('langs').setAttribute('aria-label',u.lang);
   $('langs').innerHTML=LANGS.map(l=>`<button type="button" data-l="${l}" lang="${l}" title="${L[l].name}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join('');
   $('qex').innerHTML=chips();$('qex').setAttribute('aria-label',T.S.exT);
-  home();dock();tick();inst();
+  $('qm').hidden=!SPR;$('qm').parentNode.classList.toggle('mic',!!SPR);$('qm').setAttribute('aria-label',T.V.mic);$('qm').title=T.V.mic;
+  home();dock();fcard();inst();
   if(state.app)open(state.app,false);
 }
 
@@ -521,14 +556,17 @@ function open(id,push=true){
 }
 function steps(x){
   const u=T.ui;
-  return`<h3>${u.todo}</h3><ol class="steps">${x.st.map(s=>{const[t,d]=s.split('|');return`<li><div><b>${t}</b><span>${d}</span></div></li>`}).join('')}</ol>${x.no?`<div class="no"><h3>${u.no}</h3><ul>${x.no.map(n=>`<li>${n}</li>`).join('')}</ul></div>`:''}${x.tip?`<p class="tip">${x.tip}</p>`:''}<p class="legal">${u.legal}</p>`;
+  const lv=x.lv?`<section class="lv"><h3>${x.lvT}</h3><div class="lvg">${x.lv.map((l,i)=>`<article class="lv${i+1}"><h4>${l.t}</h4><p><small>${x.lvS}</small>${l.g}</p><p><small>${x.lvA}</small>${l.d}</p></article>`).join('')}</div></section>`:'';
+  const call=x.call?`<div class="callbox"><h3>${x.callT}</h3><ul>${x.call.map(c=>`<li>${c}</li>`).join('')}</ul><a class="rcall hot" href="${tel(R.samu)}"><span>${T.nums[R.samu][0]}</span><strong>${R.samu}</strong></a></div>`:'';
+  return`<h3>${u.todo}</h3><ol class="steps">${x.st.map(s=>{const[t,d]=s.split('|');return`<li><div><b>${t}</b><span>${d}</span></div></li>`}).join('')}</ol>${lv}${call}${x.no?`<div class="no"><h3>${u.no}</h3><ul>${x.no.map(n=>`<li>${n}</li>`).join('')}</ul></div>`:''}${x.tip?`<p class="tip">${x.tip}</p>`:''}<p class="legal">${u.legal}</p>`;
 }
 function close(push=true){
   stopTool();stopTool=()=>{};
   const was=state.app;state.app='';
   $('win').classList.remove('on');$('home').inert=false;
   if(push&&location.hash)location.hash='';
-  const b=document.querySelector(`.app[data-id="${was}"]`);if(b)b.focus({preventScroll:true});
+  fcard();
+  const b=document.querySelector(`.app[data-id="${was}"]`)||(was==='fiche'&&$('fcard'));if(b)b.focus({preventScroll:true});
 }
 function route(){const h=location.hash.slice(1);if(h&&APPS.some(a=>a.id===h))open(h,false);else if(state.app)close(false)}
 
@@ -554,6 +592,21 @@ let AU=null;
 function loop(k,onErr){stopLoop();media();AU=new Audio(sound(k));AU.loop=true;AU.volume=1;const p=AU.play();if(p&&p.catch)p.catch(onErr)}
 function stopLoop(){if(AU){AU.pause();AU.removeAttribute('src');AU.load();AU=null}}
 const beep=k=>{try{media();const a=new Audio(sound(k));const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
+/* Flash de l'appareil photo (Android/Chrome ; pas accessible sur tous les téléphones) */
+let TORCH=null;
+async function torch(){
+  if(TORCH&&TORCH.track.readyState==='live')return TORCH;
+  const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return null;
+  const tryCam=async c=>{let st;try{st=await md.getUserMedia({video:c,audio:false})}catch(e){if(e&&e.name==='NotAllowedError')throw e;return null}
+    const tr=st.getVideoTracks()[0],caps=()=>{try{return tr.getCapabilities?tr.getCapabilities():{}}catch(e){return{}}};
+    if(!caps().torch)await new Promise(r=>setTimeout(r,350));
+    if(caps().torch)return{st,track:tr};st.getTracks().forEach(x=>x.stop());return null};
+  let r=await tryCam({facingMode:{ideal:'environment'}});
+  if(!r){let ds=[];try{ds=(await md.enumerateDevices()).filter(d=>d.kind==='videoinput')}catch(e){}for(const d of ds.slice(0,4)){r=await tryCam({deviceId:{exact:d.deviceId}});if(r)break}}
+  return TORCH=r;
+}
+const torchOn=on=>TORCH?TORCH.track.applyConstraints({advanced:[{torch:on}]}).then(()=>true,()=>false):Promise.resolve(false);
+function torchEnd(){if(TORCH){const t=TORCH;TORCH=null;t.track.applyConstraints({advanced:[{torch:false}]}).catch(()=>{}).finally(()=>t.st.getTracks().forEach(x=>x.stop()))}}
 function morse(on,off){let i=0,t;const run=()=>{const v=MORSE[i%MORSE.length];if(v)on();else off();i++;t=setTimeout(()=>{if(v)off();run()},(v||1)*250)};run();return()=>{clearTimeout(t);off()}}
 
 /* Métronome RCP réutilisable (outil et fiche Arrêt cardiaque) : renvoie la fonction d'arrêt */
@@ -696,14 +749,29 @@ numeros(el){
   el.innerHTML=`<div class="nums">${NUM.map(n=>`<a href="${tel(n)}"><strong>${n}</strong><div><b>${T.nums[n][0]}</b><span>${T.nums[n][1]}</span></div></a>`).join('')}</div><p class="tip">${T.t.numTip}</p>`;
 },
 lampe(el){
-  const t=T.t;
-  el.innerHTML=`<div class="row"><button class="btn main" id="l1" type="button">${t.l1}</button><button class="btn" id="l2" type="button">${t.l2}</button></div><p>${t.lampTxt}</p><p class="tip">${t.lampTip}</p>`;
-  const f=$('flash');let stop=()=>{};
-  const show=s=>{txt('flashT',s);txt('flashP',t.flashTxt);txt('flashX',t.flashOff);f.classList.add('on');try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}$('flashX').focus()};
-  $('l1').onclick=()=>{f.classList.remove('dark');show(t.flashOn)};
-  $('l2').onclick=()=>{show(t.flashSos);stop=morse(()=>f.classList.remove('dark'),()=>f.classList.add('dark'))};
+  const t=T.t,Q=T.Q;
+  el.innerHTML=`<div class="row"><button class="btn main" id="l1" type="button">${Q.fl}</button><button class="btn" id="l2" type="button">${Q.sos}</button><button class="btn" id="l3" type="button">${Q.scr}</button></div><p class="status" id="lst" role="status"></p><p>${Q.txt}</p><p class="hint">${Q.perm}</p><p class="tip">${t.lampTip}</p>`;
+  const f=$('flash');let stop=()=>{},mode='';
+  const st=x=>txt('lst',x);
+  const mark=()=>{$('l1')&&($('l1').textContent=mode==='on'?Q.off:Q.fl);$('l1')?.classList.toggle('on',mode==='on');$('l2')?.classList.toggle('on',mode==='sos')};
+  const show=x=>{txt('flashT',x);txt('flashP',t.flashTxt);txt('flashX',t.flashOff);f.classList.add('on');try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}$('flashX').focus()};
+  const off=()=>{stop();stop=()=>{};torchOn(false);mode='';mark();st('')};
+  const screen=(sos,why)=>{off();if(why)st(why);f.classList.remove('dark');if(sos){show(t.flashSos);stop=morse(()=>f.classList.remove('dark'),()=>f.classList.add('dark'))}else show(t.flashOn)};
+  let busy=false,alive=true;
+  const go=async sos=>{
+    if(busy)return;
+    if(mode===(sos?'sos':'on')){off();torchEnd();return}
+    off();st(Q.busy);busy=true;let tr=null,why=Q.no;
+    try{tr=await torch()}catch(e){why=Q.denied}
+    const ok=!!tr&&await torchOn(true);busy=false;
+    if(!alive){torchEnd();return}
+    if(!ok){torchEnd();return screen(sos,why)}
+    st(sos?Q.sosOn:Q.on);mode=sos?'sos':'on';mark();
+    if(sos)stop=morse(()=>torchOn(true),()=>torchOn(false));
+  };
+  $('l1').onclick=()=>go(false);$('l2').onclick=()=>go(true);$('l3').onclick=()=>screen(false);
   $('flashX').onclick=()=>{stop();stop=()=>{};f.classList.remove('on','dark');try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}$('l1')?.focus()};
-  stopTool=()=>{stop();f.classList.remove('on','dark')};
+  stopTool=()=>{alive=false;off();torchEnd();f.classList.remove('on','dark')};
 },
 sirene(el){
   const t=T.t;
@@ -817,7 +885,8 @@ kit(el){
 /* ---------- Démarrage ---------- */
 function start(d){
   if(d&&typeof d.q==='string'){state.q=d.q;$('q').value=d.q}
-  applyLang();setInterval(tick,15000);
+  applyLang();
+  $('fcard').onclick=()=>open('fiche');$('qm').onclick=dictate;
   $('q').addEventListener('input',e=>{state.q=e.target.value;home()});
   $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('q').blur()}});
   $('qx').onclick=()=>{state.q='';$('q').value='';home();$('q').focus()};
