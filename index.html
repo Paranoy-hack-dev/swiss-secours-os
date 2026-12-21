@@ -77,7 +77,7 @@ svg.g .f{fill:currentColor;stroke:none}
 .note{font-size:14px;opacity:.85;text-align:center;margin:26px auto 0;max-width:640px}
 
 /* Dock */
-.dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;display:flex;gap:8px;padding:8px;border-radius:26px;background:rgba(255,255,255,.2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);width:min(calc(100% - 24px),560px)}
+.dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;display:flex;gap:8px;padding:8px;border-radius:26px;background:rgba(40,0,6,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);width:min(calc(100% - 24px),560px)}
 .dock a{flex:1;display:grid;justify-items:center;gap:0;text-decoration:none;color:#1b1214;background:#fff;border-radius:18px;padding:8px 4px;min-height:64px}
 .dock a strong{font:800 26px/1 "Barlow Semi Condensed",sans-serif;color:#c4101f}
 .dock a span{font-size:13px;font-weight:600}
@@ -133,15 +133,18 @@ ol.steps span{color:var(--soft)}
 .brand{display:flex;align-items:center;gap:8px;white-space:nowrap}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 @media(max-width:480px){.brand{font-size:14px!important;gap:6px}.langs button{min-width:36px}.sos{width:min(45vw,164px)}}@media(max-width:390px){.bar{gap:6px;padding-inline:10px}.brand{font-size:13px!important}.brand .flag{width:16px;height:16px}.langs button{min-width:31px;font-size:13px}}@media(max-width:340px){.brand{font-size:12px!important;gap:4px}.langs button{min-width:28px;padding:0 2px}}.brand .flag{box-shadow:0 0 0 2px #fff}
+/* Code couleur de l'accueil, pour guider le regard dans l'ordre :
+   jaune = agir tout de suite (112, puis Bilan rapide) ; blanc plein = ouvrir (fiche, recherche, numéros du bas) ;
+   blanc transparent = secondaire (mentions, suggestions, langues). Le fond reste calme et n'utilise pas de jaune. */
 .qk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
 .qkb{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;border:0;border-radius:20px;background:#fff;color:#1b1214;text-align:left;box-shadow:0 10px 30px rgba(60,0,8,.25)}
-.fci{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#c8102e;color:#fff}.bil .fci{background:#ffd400;color:#1b1214}
+.fci{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#c8102e;color:#fff}.qkb.bil{background:var(--yel);box-shadow:0 0 0 4px rgba(255,212,0,.28),0 12px 30px rgba(60,0,8,.3)}.bil .fci{background:#1b1214;color:var(--yel)}.bil .fct small{color:#3d3300}
 .fct{display:block}.fct b{display:block;font:700 20px/1.1 "Barlow Semi Condensed",sans-serif}.fct small{display:block;color:#5d4c4f;font-size:14px;line-height:1.25;margin-top:3px}
 .fcb{position:absolute;top:10px;right:10px;border-radius:12px;padding:3px 9px;background:#c8102e;color:#fff;font:800 19px/1.1 "Barlow Semi Condensed",sans-serif;text-align:center}.fcb small{display:block;font:600 10px Barlow,sans-serif;opacity:.9}
 @media(min-width:701px){.qkb{flex-direction:row;align-items:center;gap:12px}.fcb{position:static;margin-left:auto}}
 .pro{display:flex;gap:8px;align-items:flex-start;margin:0 0 16px;font-size:14.5px;line-height:1.35;font-weight:500}.pro svg{flex:none;margin-top:1px}
-.swiss{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1b1214;border-radius:99px;padding:5px 14px 5px 6px;font-weight:700;font-size:15px;margin:0 0 16px}
-.swiss .flag{width:24px;height:24px}
+.swiss{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);color:#fff;border-radius:99px;padding:4px 13px 4px 5px;font-weight:600;font-size:14px;margin:0 0 16px}
+.swiss .flag{width:22px;height:22px}
 .search.mic input{padding-right:62px}.search.mic input:not(:placeholder-shown){padding-right:106px}
 #qm{position:absolute;right:6px;top:6px;width:48px;height:48px;border:0;border-radius:14px;background:#8f0a16;color:#fff;display:grid;place-items:center}#qm[hidden]{display:none}
 #qm svg{position:static;color:inherit;width:24px;height:24px}
@@ -157,7 +160,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .ri b{display:block;font-size:18px;line-height:1.2}.ri small{display:block;color:var(--soft);font-size:14px;line-height:1.35;margin-top:2px}
 .ri i{font-style:normal;font-size:26px;color:var(--soft)}
 .rnone{margin:4px 6px 10px;font-weight:600}
-.pubc{display:grid;gap:2px;margin:8px 0}.pubnow{font-weight:700;margin:6px 0}
+.pubbox{display:grid;gap:2px;margin:8px 0}.pubnow{font-weight:700;margin:6px 0}
 .pubprev{margin:10px 0;padding:12px 14px;border:2px solid #c8102e;border-radius:16px;background:var(--panel)}.pubprev ul{margin:6px 0 12px;padding-left:20px;display:grid;gap:4px}.pubprev li b{margin-right:6px}.pubprev i{color:var(--soft)}
 .pvl{display:grid;gap:12px}.pvl section{padding:14px 16px;border-radius:16px;background:var(--panel)}.pvl h4{margin:0 0 4px;font:700 20px/1.2 "Barlow Semi Condensed",sans-serif}.pvl p{margin:0}
 .motq{margin:4px 0 28px;padding:22px 24px;border-left:6px solid var(--cc2);border-radius:0 20px 20px 0;background:var(--panel);font:700 clamp(23px,4.2vw,32px)/1.3 "Barlow Semi Condensed",sans-serif}
@@ -309,11 +312,10 @@ details.sec ul{margin:4px 0 0;padding-left:20px;color:var(--soft);display:grid;g
 <body>
 <div id="home">
   <svg id="wall" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--wall)"/><stop offset="1" style="stop-color:var(--wall2)"/></linearGradient></defs>
-    <rect width="1200" height="800" fill="url(#wg)"/>
-    <g fill="none" stroke="#fff" opacity=".07" stroke-width="2"><circle cx="980" cy="230" r="160"/><circle cx="980" cy="230" r="250"/><circle cx="980" cy="230" r="350"/><circle cx="980" cy="230" r="460"/></g>
-    <g fill="#000" opacity=".22"><path d="M0 800V640h70v-40h50v60h40V560h80v90h30v-50h60v110h50V590h30v-30h40v30h30v120h60v-80h80v100h40V600h70v-40h30v40h40v170h40v-90h60v60h50V590h90v120h40v-70h60v160z"/></g>
-    <g fill="#ffd400" opacity=".5"><rect x="100" y="680" width="8" height="10"/><rect x="190" y="600" width="8" height="10"/><rect x="210" y="640" width="8" height="10"/><rect x="420" y="620" width="8" height="10"/><rect x="560" y="680" width="8" height="10"/><rect x="720" y="610" width="8" height="10"/><rect x="740" y="650" width="8" height="10"/><rect x="980" y="620" width="8" height="10"/><rect x="1000" y="700" width="8" height="10"/></g>
+    <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--wall)"/><stop offset="1" style="stop-color:var(--wall2)"/></linearGradient><radialGradient id="wl" cx="600" cy="215" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <rect width="1200" height="800" fill="url(#wg)"/><rect width="1200" height="800" fill="url(#wl)"/>
+    <g fill="#000" opacity=".16"><path d="M0 800V640h70v-40h50v60h40V560h80v90h30v-50h60v110h50V590h30v-30h40v30h30v120h60v-80h80v100h40V600h70v-40h30v40h40v170h40v-90h60v60h50V590h90v120h40v-70h60v160z"/></g>
+    <g fill="#fff" opacity=".1"><rect x="100" y="680" width="8" height="10"/><rect x="190" y="600" width="8" height="10"/><rect x="210" y="640" width="8" height="10"/><rect x="420" y="620" width="8" height="10"/><rect x="560" y="680" width="8" height="10"/><rect x="720" y="610" width="8" height="10"/><rect x="740" y="650" width="8" height="10"/><rect x="980" y="620" width="8" height="10"/><rect x="1000" y="700" width="8" height="10"/></g>
   </svg>
   <div class="bar"><b class="brand"><svg class="flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#da291c"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg>Swiss Secours OS</b><span><span class="langs" id="langs" role="group" aria-label="Langue"></span></span></div>
   <div class="wrap">
@@ -918,7 +920,7 @@ fiche(el){
   /* Saisie à la main */
   function edit(c){
     c.innerHTML=`<p class="hint">${Z.saved}</p><form class="form" id="ff">${FS.map(([s,ks])=>`<fieldset><legend>${F.sec[s]}</legend><div class="fg">${ks.map(k=>{const w=WIDE.includes(k);return`<label class="${w?'w':''}" for="f-${k}">${F.f[k]}${w?`<textarea id="f-${k}" rows="2"></textarea>`:`<input id="f-${k}" type="text" autocomplete="off">`}</label>`}).join('')}</div></fieldset>`).join('')}</form>
-    <fieldset class="form pubf" id="pf"><legend>${Z.pubT}</legend><p class="hint">${Z.pubIntro}</p><p class="pubnow" id="pnow"></p><div class="pubc">${PUB.map(k=>`<label class="opt" for="p-${k}"><input type="checkbox" id="p-${k}" data-k="${k}"> ${F.f[k]}</label>`).join('')}</div><div class="pubprev" id="pprev" hidden></div><p class="status" id="pst" role="status"></p></fieldset>
+    <fieldset class="form pubf" id="pf"><legend>${Z.pubT}</legend><p class="hint">${Z.pubIntro}</p><p class="pubnow" id="pnow"></p><div class="pubbox">${PUB.map(k=>`<label class="opt" for="p-${k}"><input type="checkbox" id="p-${k}" data-k="${k}"> ${F.f[k]}</label>`).join('')}</div><div class="pubprev" id="pprev" hidden></div><p class="status" id="pst" role="status"></p></fieldset>
     <fieldset class="form"><legend>${Z.secT}</legend>
     <form class="vform" id="vk" novalidate><h4>${Z.chg}</h4><label for="k1">${Z.code}<input id="k1" type="password" autocomplete="new-password" required></label><label for="k2">${Z.code2}<input id="k2" type="password" autocomplete="new-password" required></label><p class="hint">${Z.strong}</p><button class="btn" id="kgo" type="submit">${Z.chg}</button><p class="status" id="kst" role="status"></p></form>${secInfo()}</fieldset>
     <div class="row"><button class="btn" id="fx" type="button">${T.t.ficheClear}</button></div>`;
