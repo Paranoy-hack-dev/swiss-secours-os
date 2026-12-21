@@ -3,6 +3,8 @@
 Application de premiers secours pour la Suisse, présentée comme un petit système d'exploitation de téléphone.
 En français, allemand, italien, anglais et romanche.
 
+**👉 Ouvrir l'appli : https://paranoy-hack-dev.github.io/swiss-secours-os/**
+
 > **En cas d'urgence, appelez d'abord : 144 (ambulance), 117 (police), 118 (pompiers), 112 (urgence européenne), 145 (Tox Info), 1414 (Rega).**
 > Les fiches rappellent les gestes de base. Elles ne remplacent ni l'appel aux secours ni un cours de premiers secours.
 > Application indépendante : elle n'est pas éditée par la Confédération ni par les services d'urgence.
