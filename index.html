@@ -97,6 +97,7 @@ svg.g .f{fill:currentColor;stroke:none}
 .hero h1{font-size:clamp(34px,6vw,52px);font-weight:800;margin-bottom:10px}
 .hero p{font-size:18px;margin:0 0 18px;max-width:34em}
 .calls{display:flex;flex-wrap:wrap;gap:8px}
+.hero .prox{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.35;margin:14px 0 0;max-width:34em}.prox svg{flex:none;margin-top:1px}
 .calls a{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 18px;border-radius:16px;background:var(--yel);color:#1b1214;text-decoration:none;font-weight:700}
 .calls a strong{font:800 26px/1 "Barlow Semi Condensed",sans-serif}
 .calls a.alt{background:#fff}
@@ -132,11 +133,13 @@ ol.steps span{color:var(--soft)}
 .brand{display:flex;align-items:center;gap:8px;white-space:nowrap}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 @media(max-width:480px){.brand{font-size:14px!important;gap:6px}.langs button{min-width:36px}.sos{width:min(45vw,164px)}}@media(max-width:390px){.bar{gap:6px;padding-inline:10px}.brand{font-size:13px!important}.brand .flag{width:16px;height:16px}.langs button{min-width:31px;font-size:13px}}@media(max-width:340px){.brand{font-size:12px!important;gap:4px}.langs button{min-width:28px;padding:0 2px}}.brand .flag{box-shadow:0 0 0 2px #fff}
-.fcard{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 16px;padding:12px 14px;border:0;border-radius:20px;background:#fff;color:#1b1214;text-align:left;box-shadow:0 10px 30px rgba(60,0,8,.25)}
-.fci{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#c8102e;color:#fff}
-.fct{flex:1}.fct b{display:block;font:700 20px/1.15 "Barlow Semi Condensed",sans-serif}.fct small{display:block;color:#5d4c4f;font-size:14px;line-height:1.3;margin-top:2px}
-.fcb{flex:none;border-radius:12px;padding:4px 10px;background:#c8102e;color:#fff;font:800 20px/1.1 "Barlow Semi Condensed",sans-serif;text-align:center}.fcb small{display:block;font:600 11px Barlow,sans-serif;opacity:.9}
-.fcard i{font-style:normal;font-size:28px;color:#8f0a16}
+.qk{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.qkb{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px 14px;border:0;border-radius:20px;background:#fff;color:#1b1214;text-align:left;box-shadow:0 10px 30px rgba(60,0,8,.25)}
+.fci{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#c8102e;color:#fff}.bil .fci{background:#ffd400;color:#1b1214}
+.fct{display:block}.fct b{display:block;font:700 20px/1.1 "Barlow Semi Condensed",sans-serif}.fct small{display:block;color:#5d4c4f;font-size:14px;line-height:1.25;margin-top:3px}
+.fcb{position:absolute;top:10px;right:10px;border-radius:12px;padding:3px 9px;background:#c8102e;color:#fff;font:800 19px/1.1 "Barlow Semi Condensed",sans-serif;text-align:center}.fcb small{display:block;font:600 10px Barlow,sans-serif;opacity:.9}
+@media(min-width:701px){.qkb{flex-direction:row;align-items:center;gap:12px}.fcb{position:static;margin-left:auto}}
+.pro{display:flex;gap:8px;align-items:flex-start;margin:0 0 16px;font-size:14.5px;line-height:1.35;font-weight:500}.pro svg{flex:none;margin-top:1px}
 .swiss{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1b1214;border-radius:99px;padding:5px 14px 5px 6px;font-weight:700;font-size:15px;margin:0 0 16px}
 .swiss .flag{width:24px;height:24px}
 .search.mic input{padding-right:62px}.search.mic input:not(:placeholder-shown){padding-right:106px}
@@ -154,6 +157,18 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .ri b{display:block;font-size:18px;line-height:1.2}.ri small{display:block;color:var(--soft);font-size:14px;line-height:1.35;margin-top:2px}
 .ri i{font-style:normal;font-size:26px;color:var(--soft)}
 .rnone{margin:4px 6px 10px;font-weight:600}
+.bsafe{margin:0 0 18px;padding:10px 14px;border-radius:14px;background:var(--panel);font-weight:600}
+.bstep{margin:0;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.hero.sm{padding-bottom:20px}.hero.sm .wrap{grid-template-columns:minmax(0,1fr)}.hero.sm h1{font-size:clamp(30px,5vw,42px);margin-bottom:6px}.hero.sm p{font-size:17px;margin-bottom:12px}.hero.sm .prox{font-size:14.5px;margin-top:12px}
+.body .bt{color:#fff}.body .bq h3{color:var(--ink)}
+.bq h3,.bt{font:800 clamp(28px,6vw,38px)/1.1 "Barlow Semi Condensed",sans-serif;margin:6px 0 8px;outline:0}
+.bhelp{margin:0;font-size:17px}
+.bans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.bbtn{min-height:92px;border:0;border-radius:20px;padding:12px;background:#1b1214;color:#fff;font:800 22px/1.15 "Barlow Semi Condensed",sans-serif}
+.bbtn:active{transform:scale(.97)}
+.bsum{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.bsum span{border:1.5px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 12px;font-weight:600;font-size:14px}
+.bt{margin:4px 0 14px;padding:14px 16px;border-radius:18px;color:#fff;background:#8f0a16;font-size:clamp(24px,5vw,32px)}.bt.k2{background:#c8102e}.bt.k1{background:#1f6f43}
+.bres .jr{margin-top:24px}.blinks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
 .lv{margin:28px 0}.lvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 .lvg article{border-radius:18px;overflow:hidden;background:var(--panel);border:2px solid var(--lvc)}
 .lvg h4{margin:0;padding:10px 14px;background:var(--lvc);color:var(--lvt);font:800 20px/1.15 "Barlow Semi Condensed",sans-serif}
@@ -301,7 +316,11 @@ details.sec ul{margin:4px 0 0;padding-left:20px;color:var(--soft);display:grid;g
   <div class="wrap">
     <div class="top">
       <div>
-        <button class="fcard" id="fcard" type="button"><span class="fci"><svg class="g" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="M14 20h6M17 17v6M26 19h10M26 25h10M12 31h24"/></svg></span><span class="fct"><b id="fcT"></b><small id="fcS"></small></span><span class="fcb" id="fcB" hidden></span><i aria-hidden="true">›</i></button>
+        <div class="qk">
+          <button class="qkb bil" id="bilB" type="button"><span class="fci"><svg class="g" width="28" height="28" viewBox="0 0 48 48" aria-hidden="true" style="stroke-width:4"><rect x="10" y="7" width="28" height="36" rx="4"/><path d="M18 7V4h12v3M16 19l3 3 6-6M16 32l3 3 6-6M30 19h3M30 32h3"/></svg></span><span class="fct"><b id="bilT"></b><small id="bilS"></small></span></button>
+          <button class="qkb fcard" id="fcard" type="button"><span class="fci"><svg class="g" width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="M14 20h6M17 17v6M26 19h10M26 25h10M12 31h24"/></svg></span><span class="fct"><b id="fcT"></b><small id="fcS"></small></span><span class="fcb" id="fcB" hidden></span></button>
+        </div>
+        <p class="pro" id="pro"><svg class="g" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span id="proT"></span></p>
         <p class="swiss"><svg class="flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#da291c"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg><span id="swissT">Numéros d'urgence suisses</span></p>
         <h1 id="hq">Que se passe-t-il&nbsp;?</h1>
         <div class="search">
@@ -342,6 +361,7 @@ gorge:'<circle cx="24" cy="13" r="7"/><path d="M10 44c0-9 6-15 14-15s14 6 14 15"
 goutte:'<path class="f" d="M24 4c7 10 13 17 13 25a13 13 0 0 1-26 0c0-8 6-15 13-25z"/><path d="M18 30a6 6 0 0 0 6 6" stroke="var(--tile)" stroke-width="3"/>',
 robinet:'<path d="M8 14h20a6 6 0 0 1 6 6v4"/><path d="M8 10v8M18 14V8M14 8h8"/><path class="f" d="M34 29c2 3 4 5.4 4 7.5a4 4 0 0 1-8 0c0-2.1 2-4.5 4-7.5zM26 38c1.3 2 2.6 3.5 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.5 1.3-3 2.6-5zM40 40c1.3 2 2.6 3.5 2.6 5a2.6 2.6 0 0 1-5.2 0c0-1.5 1.3-3 2.6-5z"/>',
 tete:'<path d="M15 42v-7c-4-3-7-8-7-14A15 15 0 0 1 38 18l3 8-3 1v6c0 2-2 4-4 4h-4v5"/><path class="f" d="M24 10l-6 11h5l-3 10 9-13h-5l3-8z"/>',
+bilan:'<rect x="10" y="7" width="28" height="36" rx="4"/><path d="M18 7V4h12v3M16 19l3 3 6-6M16 32l3 3 6-6M30 19h3M30 32h3"/>',
 pls:'<circle cx="9" cy="27" r="5"/><path d="M15 29h12l8 2 8 7M27 29l-4 9h8M18 25l6-7 6 4"/><path d="M4 42h40"/>',
 convul:'<circle cx="24" cy="24" r="9"/><path d="M8 10l3 3-3 3 3 3M40 10l-3 3 3 3-3 3M8 30l3 3-3 3 3 3M40 30l-3 3 3 3-3 3"/>',
 stylo:'<path d="M12 36 33 15l6 6-21 21H12z"/><path d="M28 20l6 6M36 12l3-3 6 6-3 3"/><path d="M12 36l-6 6"/>',
@@ -376,7 +396,7 @@ sac:'<path d="M16 14v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4"/><rect x="5" y="14" wi
 /* Structure des applis (les textes sont dans lang/*.js) */
 const CATS=['sante','outils','risques','maison'];
 const APPS=[
-['arret-cardiaque','sante','coeur',['samu','urg']],['infarctus','sante','infarct',['samu','urg']],['respiration','sante','poumons',['samu','urg']],['etouffement','sante','gorge',['samu','urg']],['hemorragie','sante','goutte',['samu','urg']],['brulure','sante','robinet',['samu','urg']],['avc','sante','tete',['samu','urg']],['inconscient','sante','pls',['samu','urg']],['convulsions','sante','convul',['samu','urg']],['allergie','sante','stylo',['samu','urg']],['traumatisme','sante','os',['samu','rega']],
+['bilan','sante','bilan',['samu','urg'],1],['arret-cardiaque','sante','coeur',['samu','urg']],['infarctus','sante','infarct',['samu','urg']],['respiration','sante','poumons',['samu','urg']],['etouffement','sante','gorge',['samu','urg']],['hemorragie','sante','goutte',['samu','urg']],['brulure','sante','robinet',['samu','urg']],['avc','sante','tete',['samu','urg']],['inconscient','sante','pls',['samu','urg']],['convulsions','sante','convul',['samu','urg']],['allergie','sante','stylo',['samu','urg']],['traumatisme','sante','os',['samu','rega']],
 ['incendie','risques','flamme',['pompiers','urg']],['inondation','risques','crue',['pompiers','urg']],['seisme','risques','seisme',['pompiers','urg']],['tempete','risques','orage',['pompiers','urg']],['canicule','risques','soleil',['samu','urg']],['alarme','risques','alarme',null],['attaque','risques','bouclier',['police','urg']],
 ['gaz','maison','gaz',['pompiers','urg']],['monoxyde','maison','co',['samu','pompiers']],['electrisation','maison','eclair',['samu','pompiers']],['intoxication','maison','flacon',['antipoison','samu']],['coupure','maison','ampoule',null],
 ['numeros','outils','tel',null,1],['passer-alerte','outils','bulle',['urg']],['lampe','outils','lampe',null,1],['sirene','outils','porte',null,1],['rythme-rcp','outils','metro',null,1],['fiche','outils','carte',null,1],['kit','outils','sac',null,1]
@@ -490,8 +510,9 @@ function dock(){
   $('dock').innerHTML=DOCK.map((n,i)=>`<a href="${tel(n)}"><strong>${n}</strong><span>${T.ui.dock[i]}</span></a>`).join('');
   $('dock').setAttribute('aria-label',T.ui.dockAria);
 }
-/* Raccourci vers la fiche médicale (à la place de l'heure) */
+/* Tuiles de l'accueil : bilan rapide et fiche médicale (à la place de l'heure) */
 function fcard(){
+  txt('bilT',T.apps.bilan.n);txt('bilS',T.B.tile);txt('proT',T.PR.home);
   const H=T.H,pub=ld('sos.pub',null),sang=pub&&typeof pub.sang==='string'?pub.sang.trim():'';
   txt('fcT',T.apps.fiche.n);txt('fcS',ld('sos.vault',null)?H.ready:H.empty);
   const b=$('fcB');b.hidden=!sang;b.innerHTML=sang?`<small>${T.F.f.sang}</small>${esc(sang.slice(0,8))}`:'';
@@ -548,7 +569,8 @@ function open(id,push=true){
   const w=$('win');
   w.style.setProperty('--cc',HC[a.c]);w.style.setProperty('--cc2',`var(--${a.c})`);
   $('wt').textContent=x.n;
-  $('wc').innerHTML=`<div class="hero"><div class="wrap">${art(a)}<div><h1>${x.n}</h1><p>${a.t?T.sub[id]:x.s}</p>${a.call?`<div class="calls">${callBtns(a.call)}</div>`:''}</div></div></div><div class="body">${a.t?'<div class="tool" id="tool"></div>':(JR[id]?'<section class="jr" id="jr"></section>':'')+steps(x)}</div>`;
+  const sm=id==='bilan';
+  $('wc').innerHTML=`<div class="hero${sm?' sm':''}"><div class="wrap">${sm?'':art(a)}<div><h1>${x.n}</h1><p>${a.t?T.sub[id]:x.s}</p>${a.call?`<div class="calls">${callBtns(a.call)}</div><p class="prox"><svg class="g" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>${T.PR.fiche}</span></p>`:''}</div></div></div><div class="body">${a.t?'<div class="tool" id="tool"></div>':(JR[id]?'<section class="jr" id="jr"></section>':'')+steps(x)}</div>`;
   if(a.t)TOOLS[id]($('tool'));else if(JR[id])stopTool=journal($('jr'),id);
   w.classList.add('on');$('home').inert=true;
   if(push){w.scrollTop=0;$('back').focus({preventScroll:true})}
@@ -744,7 +766,39 @@ async function shrink(file,max=1600){
   const sc=Math.min(1,max/Math.max(img.width,img.height)),cv=document.createElement('canvas');
   cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
   return new Promise(r=>cv.toBlob(r,'image/jpeg',.85))}
+/* Bilan rapide : réagit ? respire ? saigne ? -> ce qu'il faut faire tout de suite */
+let BA={a:{},h:[],t:0};
+const BRES={arret:['k3','arret-cardiaque',['arret-cardiaque','hemorragie']],plsSang:['k3','hemorragie',['hemorragie','inconscient','arret-cardiaque']],pls:['k2','inconscient',['inconscient','arret-cardiaque']],
+  respSang:['k3','hemorragie',['hemorragie','respiration','etouffement']],resp:['k2','respiration',['respiration','etouffement','allergie']],sang:['k3','hemorragie',['hemorragie','traumatisme']],ok:['k1',null,['infarctus','avc','traumatisme','inconscient']]};
 const TOOLS={
+bilan(el){
+  const B=T.B;if(Date.now()-BA.t>15*60e3)BA={a:{},h:[],t:0};
+  let stopJ=()=>{};
+  const a=()=>BA.a;
+  const next=x=>x.c==null?'c':x.r==null?'r':(x.c===0&&x.r===0)?'':x.s==null?'s':'';
+  const res=x=>x.c===0?(x.r===0?'arret':x.s?'plsSang':'pls'):x.r?(x.s?'sang':'ok'):(x.s?'respSang':'resp');
+  const chips=x=>`<div class="bsum">${BA.h.map(k=>`<span>${k==='r'&&!x.r?(x.c?B.a.r0c:B.a.r0u):B.a[k+x[k]]}</span>`).join('')}</div>`;
+  const go=()=>{const h=$('bqt');if(h)h.focus()};
+  const render=()=>{
+    stopJ();stopJ=()=>{};
+    const x=a(),k=next(x);
+    if(k){
+      const u=x.c===0,q={c:[B.q1,B.h1,B.y1,B.n1],r:[B.q2,u?B.h2u:B.h2c,B.y2,u?B.n2u:B.n2c],s:[B.q3,B.h3,B.y3,B.n3]}[k];
+      el.innerHTML=`<div class="bq">${k==='c'?`<p class="bsafe">${B.safe}</p>`:''}<p class="bstep">${B.step.replace('{n}',BA.h.length+1)}</p><h3 id="bqt" tabindex="-1">${q[0]}</h3><p class="bhelp">${q[1]}</p><div class="bans" id="bans"><button class="bbtn" type="button" data-v="1">${q[2]}</button><button class="bbtn" type="button" data-v="0">${q[3]}</button></div>${BA.h.length?chips(x)+`<button class="btn sm" id="bback" type="button">← ${B.back}</button>`:''}</div>`;
+      $('bans').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;x[k]=+b.dataset.v;BA.h.push(k);BA.t=Date.now();render();go()};
+    }else{
+      const c=res(x),X=B.R[c],[lv,jid,links]=BRES[c];
+      el.innerHTML=`<div class="bres">${chips(x)}<h3 class="bt ${lv}" id="bqt" tabindex="-1">${X.t}</h3><a class="rcall hot" href="${tel(R.samu)}"><span>${T.nums[R.samu][0]}</span><strong>${R.samu}</strong></a><ol class="steps">${X.st.map(s=>{const[t,d]=s.split('|');return`<li><div><b>${t}</b><span>${d}</span></div></li>`}).join('')}</ol>${X.x?`<p class="tip">${X.x}</p>`:''}${c==='ok'?`<button class="btn main" id="bfind" type="button">${B.find}</button>`:''}${jid?'<section class="jr" id="jr"></section>':''}<h3>${B.more}</h3><div class="blinks" id="blinks">${links.map(id=>`<button class="btn" type="button" data-go="${id}">${T.apps[id].n} →</button>`).join('')}</div><div class="row"><button class="btn sm" id="bback" type="button">← ${B.back}</button><button class="btn sm" id="bagain" type="button">${B.again}</button></div></div>`;
+      if(jid)stopJ=journal($('jr'),jid);
+      $('blinks').onclick=e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go)};
+      $('bagain').onclick=()=>{BA={a:{},h:[],t:Date.now()};render();go()};
+      if(c==='ok')$('bfind').onclick=()=>{close();setTimeout(()=>{const q=$('q');q.scrollIntoView({block:'center'});q.focus()},60)};
+    }
+    if($('bback'))$('bback').onclick=()=>{const k=BA.h.pop();delete a()[k];render();go()};
+  };
+  render();
+  stopTool=()=>stopJ();
+},
 numeros(el){
   el.innerHTML=`<div class="nums">${NUM.map(n=>`<a href="${tel(n)}"><strong>${n}</strong><div><b>${T.nums[n][0]}</b><span>${T.nums[n][1]}</span></div></a>`).join('')}</div><p class="tip">${T.t.numTip}</p>`;
 },
@@ -886,7 +940,7 @@ kit(el){
 function start(d){
   if(d&&typeof d.q==='string'){state.q=d.q;$('q').value=d.q}
   applyLang();
-  $('fcard').onclick=()=>open('fiche');$('qm').onclick=dictate;
+  $('fcard').onclick=()=>open('fiche');$('bilB').onclick=()=>{BA={a:{},h:[],t:0};open('bilan')};$('qm').onclick=dictate;
   $('q').addEventListener('input',e=>{state.q=e.target.value;home()});
   $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('q').blur()}});
   $('qx').onclick=()=>{state.q='';$('q').value='';home();$('q').focus()};

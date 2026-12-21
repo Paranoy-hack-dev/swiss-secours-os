@@ -6,11 +6,12 @@ En français, allemand, italien, anglais et romanche.
 **👉 Ouvrir l'appli : https://paranoy-hack-dev.github.io/swiss-secours-os/**
 
 > **En cas d'urgence, appelez d'abord : 144 (ambulance), 117 (police), 118 (pompiers), 112 (urgence européenne), 145 (Tox Info), 1414 (Rega).**
-> Les fiches rappellent les gestes de base. Elles ne remplacent ni l'appel aux secours ni un cours de premiers secours.
+> L'appli aide à agir vite, mais **elle ne remplace pas les professionnels** : au téléphone, les consignes du 144 (ou du 112, 117, 118, 145) passent toujours avant celles de l'appli. Elle ne remplace pas non plus un cours de premiers secours.
 > Application indépendante : elle n'est pas éditée par la Confédération ni par les services d'urgence.
 
 ## Ce que fait l'appli
 
+- **Bilan rapide** pour les situations graves : 3 questions (réagit ? respire normalement ? saigne beaucoup ?), puis directement ce qu'il faut faire : massage cardiaque, position latérale de sécurité, compression, garrot…
 - **Recherche par symptômes**, à taper ou à dicter : on décrit avec ses mots ce qui se passe (« mal à la poitrine », « il ne respire plus », « chest pain »…) et l'appli propose les bonnes fiches, dans les 5 langues, même avec des fautes de frappe.
 - **30 fiches illustrées** étape par étape : arrêt cardiaque, douleur à la poitrine, AVC, étouffement, hémorragie, brûlure, incendie, fuite de gaz…
 - **Heures pour les secours** : des boutons notent l'heure de chaque geste (secours appelés, massage commencé, garrot posé…), avec des minuteurs (crise de convulsions, refroidissement d'une brûlure) et le rythme du massage cardiaque.
