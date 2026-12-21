@@ -51,3 +51,7 @@ Site statique, sans dépendance ni étape de construction :
 Pour tester sur son ordinateur : `python3 -m http.server` dans ce dossier, puis ouvrir http://localhost:8000.
 
 Les textes en romanche n'ont pas encore été relus par une personne de langue maternelle. Les fiches de premiers secours doivent être relues par un ou une professionnelle avant une large diffusion.
+
+## Pourquoi cette appli
+
+> Nous avons tous une chose en commun : un jour ou l'autre, nous aurons besoin d'être sauvés. Parce que nous sommes tous mortels, chacun de nous fera un jour appel à cette aide. Mais il ne tient qu'à nous de passer du côté de ceux qui sauvent.

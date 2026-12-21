@@ -157,6 +157,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .ri b{display:block;font-size:18px;line-height:1.2}.ri small{display:block;color:var(--soft);font-size:14px;line-height:1.35;margin-top:2px}
 .ri i{font-style:normal;font-size:26px;color:var(--soft)}
 .rnone{margin:4px 6px 10px;font-weight:600}
+.motq{margin:4px 0 28px;padding:22px 24px;border-left:6px solid var(--cc2);border-radius:0 20px 20px 0;background:var(--panel);font:700 clamp(23px,4.2vw,32px)/1.3 "Barlow Semi Condensed",sans-serif}
 .bsafe{margin:0 0 18px;padding:10px 14px;border-radius:14px;background:var(--panel);font-weight:600}
 .bstep{margin:0;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
 .hero.sm{padding-bottom:20px}.hero.sm .wrap{grid-template-columns:minmax(0,1fr)}.hero.sm h1{font-size:clamp(30px,5vw,42px);margin-bottom:6px}.hero.sm p{font-size:17px;margin-bottom:12px}.hero.sm .prox{font-size:14.5px;margin-top:12px}
@@ -383,6 +384,7 @@ porte:'<path d="M6 18h8l14-10v32L14 30H6z"/><path d="M34 16a10 10 0 0 1 0 16M38 
 metro:'<path d="M18 6h12l8 36H10z"/><path d="M24 34 33 12"/><circle class="f" cx="29" cy="22" r="3"/><path d="M10 42h28"/>',
 carte:'<rect x="4" y="10" width="40" height="30" rx="4"/><path d="M14 19v10M9 24h10"/><path d="M26 20h12M26 26h12M26 32h8"/>',
 alarme:'<path class="f" d="M14 31a10 10 0 0 1 20 0z"/><path d="M9 35h30M24 35v8M17 43h14M24 6v6M9 12l4 4M39 12l-4 4M5 24h5M38 24h5"/>',
+motiv:'<path d="M24 27s-8-5-8-10.5a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2C32 22 24 27 24 27z"/><path d="M5 30c3 0 5 1.5 7 4l3 3h11a3 3 0 0 0 0-6h-6M26 34l9-6a3 3 0 0 1 4 4.5L30 40H14"/>',
 sac:'<path d="M16 14v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4"/><rect x="5" y="14" width="38" height="28" rx="5"/><path d="M24 21v14M17 28h14"/>'
 };
 </script>
@@ -398,7 +400,7 @@ const APPS=[
 ['bilan','sante','bilan',['samu','urg'],1],['arret-cardiaque','sante','coeur',['samu','urg']],['infarctus','sante','infarct',['samu','urg']],['respiration','sante','poumons',['samu','urg']],['etouffement','sante','gorge',['samu','urg']],['hemorragie','sante','goutte',['samu','urg']],['brulure','sante','robinet',['samu','urg']],['avc','sante','tete',['samu','urg']],['inconscient','sante','pls',['samu','urg']],['convulsions','sante','convul',['samu','urg']],['allergie','sante','stylo',['samu','urg']],['traumatisme','sante','os',['samu','rega']],
 ['incendie','risques','flamme',['pompiers','urg']],['inondation','risques','crue',['pompiers','urg']],['seisme','risques','seisme',['pompiers','urg']],['tempete','risques','orage',['pompiers','urg']],['canicule','risques','soleil',['samu','urg']],['alarme','risques','alarme',null],['attaque','risques','bouclier',['police','urg']],
 ['gaz','maison','gaz',['pompiers','urg']],['monoxyde','maison','co',['samu','pompiers']],['electrisation','maison','eclair',['samu','pompiers']],['intoxication','maison','flacon',['antipoison','samu']],['coupure','maison','ampoule',null],
-['numeros','outils','tel',null,1],['passer-alerte','outils','bulle',['urg']],['lampe','outils','lampe',null,1],['sirene','outils','porte',null,1],['rythme-rcp','outils','metro',null,1],['fiche','outils','carte',null,1],['kit','outils','sac',null,1]
+['numeros','outils','tel',null,1],['passer-alerte','outils','bulle',['urg']],['lampe','outils','lampe',null,1],['sirene','outils','porte',null,1],['rythme-rcp','outils','metro',null,1],['fiche','outils','carte',null,1],['kit','outils','sac',null,1],['motivation','outils','motiv',null,1]
 ].map(([id,c,g,call,t])=>({id,c,g,call,t}));
 /* Numéros suisses */
 const R={samu:'144',pompiers:'118',police:'117',urg:'112',antipoison:'145',rega:'1414'};
@@ -926,6 +928,11 @@ fiche(el){
     docs(c);
   }
   draw();
+},
+motivation(el){
+  const M=T.M;
+  el.innerHTML=`<blockquote class="motq">${M.q}</blockquote><h3>${M.act}</h3><div class="row"><button class="btn main" type="button" data-go="bilan">${T.apps.bilan.n} →</button><button class="btn" type="button" data-go="rythme-rcp">${T.apps['rythme-rcp'].n} →</button></div><p class="tip">${M.course}</p>`;
+  el.querySelector('.row').onclick=e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go)};
 },
 kit(el){
   const t=T.t,done=new Set(ld('sos.kit',[]));
