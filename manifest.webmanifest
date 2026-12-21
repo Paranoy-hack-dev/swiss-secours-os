@@ -1,7 +1,7 @@
 {
   "name": "Swiss Secours OS",
   "short_name": "Secours OS",
-  "description": "Application suisse de premiers secours en 5 langues : fiches par symptômes, numéros d'urgence suisses, fiche médicale chiffrée. Fonctionne sans Internet une fois installée.",
+  "description": "Version de test, non officielle. Application suisse de premiers secours en 5 langues : fiches par symptômes, numéros d'urgence suisses, fiche médicale chiffrée. Fonctionne sans Internet une fois installée.",
   "lang": "fr",
   "id": "./",
   "start_url": "./",

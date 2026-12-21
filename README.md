@@ -8,6 +8,8 @@ En français, allemand, italien, anglais et romanche.
 > **En cas d'urgence, appelez d'abord : 144 (ambulance), 117 (police), 118 (pompiers), 112 (urgence européenne), 145 (Tox Info), 1414 (Rega).**
 > L'appli aide à agir vite, mais **elle ne remplace pas les professionnels** : au téléphone, les consignes du 144 (ou du 112, 117, 118, 145) passent toujours avant celles de l'appli. Elle ne remplace pas non plus un cours de premiers secours.
 > Application indépendante : elle n'est pas éditée par la Confédération ni par les services d'urgence.
+>
+> **⚠️ Version de test, non officielle.** Les fiches n'ont pas encore été validées par des professionnels de la santé. L'appli le rappelle sur l'accueil et en haut de chaque fiche, tant que cette validation n'est pas faite.
 
 ## Ce que fait l'appli
 

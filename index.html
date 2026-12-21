@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' blob: data:; media-src 'self' blob:; manifest-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Swiss Secours OS</title>
-<meta name="description" content="Application suisse de premiers secours en 5 langues : décrivez ce qui se passe, l'appli propose la bonne fiche. Numéros d'urgence suisses, rythme RCP, heures pour les secours, fiche médicale chiffrée. Fonctionne sans Internet une fois installée.">
+<meta name="description" content="Version de test, non officielle. Application suisse de premiers secours en 5 langues : décrivez ce qui se passe, l'appli propose la bonne fiche. Numéros d'urgence suisses, rythme RCP, heures pour les secours, fiche médicale chiffrée. Fonctionne sans Internet une fois installée.">
 <meta name="theme-color" content="#c4101f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -146,6 +146,9 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .fcb{position:absolute;top:10px;right:10px;border-radius:12px;padding:3px 9px;background:#c8102e;color:#fff;font:800 19px/1.1 "Barlow Semi Condensed",sans-serif;text-align:center}.fcb small{display:block;font:600 10px Barlow,sans-serif;opacity:.9}
 @media(min-width:701px){.qkb{flex-direction:row;align-items:center;gap:12px}.fcb{position:static;margin-left:auto}}
 .pro{display:flex;gap:8px;align-items:flex-start;margin:0 0 16px;font-size:14.5px;line-height:1.35;font-weight:500}.pro svg{flex:none;margin-top:1px}
+/* Version de test, non officielle : rappelé sur l'accueil et en haut de chaque fiche tant que le contenu n'est pas validé */
+.beta{display:flex;gap:8px;align-items:flex-start;margin:-8px 0 16px;font-size:14.5px;line-height:1.35;font-weight:500}
+.tst{flex:none;padding:1px 7px;border-radius:6px;background:#fff;color:#c4101f;font:800 12px/1.5 Barlow,sans-serif;letter-spacing:.04em;margin-top:1px}
 .swiss{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);color:#fff;border-radius:99px;padding:4px 13px 4px 5px;font-weight:600;font-size:14px;margin:0 0 16px}
 .swiss .flag{width:22px;height:22px}
 .search.mic input{padding-right:62px}.search.mic input:not(:placeholder-shown){padding-right:106px}
@@ -329,6 +332,7 @@ details.sec ul{margin:4px 0 0;padding-left:20px;color:var(--soft);display:grid;g
           <button class="qkb fcard" id="fcard" type="button"><span class="fci"><svg class="g" width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="10" width="38" height="28" rx="4"/><path d="M14 20h6M17 17v6M26 19h10M26 25h10M12 31h24"/></svg></span><span class="fct"><b id="fcT"></b><small id="fcS"></small></span><span class="fcb" id="fcB" hidden></span></button>
         </div>
         <p class="pro" id="pro"><svg class="g" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span id="proT"></span></p>
+        <p class="beta" id="beta"><b class="tst" id="tstB">TEST</b><span id="betaT"></span></p>
         <p class="swiss"><svg class="flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#da291c"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg><span id="swissT">Numéros d'urgence suisses</span></p>
         <h1 id="hq">Que se passe-t-il&nbsp;?</h1>
         <div class="search">
@@ -527,7 +531,7 @@ function dock(){
 }
 /* Tuiles de l'accueil : bilan rapide et fiche médicale (à la place de l'heure) */
 function fcard(){
-  txt('bilT',T.apps.bilan.n);txt('bilS',T.B.tile);txt('proT',T.PR.home);
+  txt('bilT',T.apps.bilan.n);txt('bilS',T.B.tile);txt('proT',T.PR.home);txt('tstB',T.BETA.tag);txt('betaT',T.BETA.home);
   const H=T.H,pub=ld('sos.pub',null),sang=pub&&typeof pub.sang==='string'?pub.sang.trim():'';
   txt('fcT',T.apps.fiche.n);txt('fcS',ld('sos.vault',null)?H.ready:H.empty);
   const b=$('fcB');b.hidden=!sang;b.innerHTML=sang?`<small>${T.F.f.sang}</small>${esc(sang.slice(0,8))}`:'';
@@ -585,7 +589,7 @@ function open(id,push=true){
   w.style.setProperty('--cc',HC[a.c]);w.style.setProperty('--cc2',`var(--${a.c})`);
   $('wt').textContent=x.n;
   const sm=id==='bilan';
-  $('wc').innerHTML=`<div class="hero${sm?' sm':''}"><div class="wrap">${sm?'':art(a)}<div><h1>${x.n}</h1><p>${a.t?T.sub[id]:x.s}</p>${a.call?`<div class="calls">${callBtns(a.call)}</div><p class="prox"><svg class="g" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>${T.PR.fiche}</span></p>`:''}</div></div></div><div class="body">${a.t?'<div class="tool" id="tool"></div>':(JR[id]?'<section class="jr" id="jr"></section>':'')+steps(x)}</div>`;
+  $('wc').innerHTML=`<div class="hero${sm?' sm':''}"><div class="wrap">${sm?'':art(a)}<div><h1>${x.n}</h1><p>${a.t?T.sub[id]:x.s}</p>${a.call?`<div class="calls">${callBtns(a.call)}</div><p class="prox"><svg class="g" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>${T.PR.fiche}</span></p><p class="prox"><b class="tst">${T.BETA.tag}</b><span>${T.BETA.fiche}</span></p>`:''}</div></div></div><div class="body">${a.t?'<div class="tool" id="tool"></div>':(JR[id]?'<section class="jr" id="jr"></section>':'')+steps(x)}</div>`;
   if(a.t)TOOLS[id]($('tool'));else if(JR[id])stopTool=journal($('jr'),id);
   w.classList.add('on');$('home').inert=true;
   if(push){w.scrollTop=0;$('back').focus({preventScroll:true})}
