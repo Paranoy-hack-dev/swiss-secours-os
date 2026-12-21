@@ -64,9 +64,12 @@ svg.g .f{fill:currentColor;stroke:none}
 .sos small{font-size:13px;font-weight:600;opacity:.8}
 @media(prefers-reduced-motion:no-preference){.sos::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid var(--yel);animation:pulse 2.4s ease-out infinite}}
 @keyframes pulse{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.35)}}
-.folder{background:rgba(0,0,0,.18);border-radius:26px;padding:16px clamp(12px,2vw,22px) 8px;margin-top:18px}
-.folder h2{font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 4px 12px}
-.folder h2 small{font:500 14px Barlow,sans-serif;opacity:.85}
+.folder{background:rgba(0,0,0,.2);border-radius:26px;padding:18px clamp(12px,2vw,22px) 8px;margin-top:22px}
+/* Titres de catégorie : pastille avec l'icône de la catégorie + grand titre, pour bien séparer les rubriques */
+.folder h2{display:flex;align-items:center;gap:12px;margin:0 4px 14px;font-size:clamp(26px,3.4vw,30px);font-weight:800;text-shadow:0 2px 6px rgba(40,0,6,.3)}
+.folder h2 .fi{flex:none;width:46px;height:46px;border-radius:14px;background:var(--tile);display:grid;place-items:center;box-shadow:0 4px 12px rgba(40,0,6,.3);text-shadow:none}
+.folder h2 .fi svg{width:30px;height:30px}
+.folder h2 small{display:block;font:500 15px/1.2 Barlow,sans-serif;opacity:.88;margin-top:4px;text-shadow:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px 8px}
 .app{display:grid;justify-items:center;gap:7px;background:none;border:0;padding:6px 2px 10px;border-radius:18px;color:#fff;text-align:center}
 .app:hover{background:rgba(255,255,255,.1)}
@@ -391,6 +394,10 @@ carte:'<rect x="4" y="10" width="40" height="30" rx="4"/><path d="M14 19v10M9 24
 alarme:'<path class="f" d="M14 31a10 10 0 0 1 20 0z"/><path d="M9 35h30M24 35v8M17 43h14M24 6v6M9 12l4 4M39 12l-4 4M5 24h5M38 24h5"/>',
 motiv:'<path d="M24 27s-8-5-8-10.5a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2C32 22 24 27 24 27z"/><path d="M5 30c3 0 5 1.5 7 4l3 3h11a3 3 0 0 0 0-6h-6M26 34l9-6a3 3 0 0 1 4 4.5L30 40H14"/>',
 cadenas:'<rect x="10" y="21" width="28" height="21" rx="4"/><path d="M16 21v-6a8 8 0 0 1 16 0v6M24 29v5"/>',
+croix:'<path d="M19 7h10v12h12v10H29v12H19V29H7V19h12z"/>',
+boite:'<rect x="5" y="16" width="38" height="25" rx="4"/><path d="M17 16v-5h14v5M5 27h38M20 27v5h8v-5"/>',
+danger:'<path d="M24 6 44 41H4z"/><path d="M24 19v10M24 34.5v.5"/>',
+maison:'<path d="M5 23 24 7l19 16"/><path d="M10 19v22h28V19"/><path d="M20 41V29h8v12"/>',
 sac:'<path d="M16 14v-4a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4"/><rect x="5" y="14" width="38" height="28" rx="5"/><path d="M24 21v14M17 28h14"/>'
 };
 </script>
@@ -422,6 +429,7 @@ const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const tel=n=>'tel:'+n.replace(/[^\d+]/g,'');
+const CATI={sante:'croix',outils:'boite',risques:'danger',maison:'maison'};
 const svg=g=>`<svg class="g" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">${G[g]}</svg>`;
 const nav=(navigator.languages||[navigator.language||'']).map(x=>x.slice(0,2).toLowerCase()).find(x=>LANGS.includes(x));
 let lang=ld('sos.lang',nav||'fr');if(!L[lang])lang='fr';
@@ -504,7 +512,7 @@ function home(){
   if(q)return results();
   $('folders').innerHTML=CATS.map(c=>{
     const list=APPS.filter(a=>a.c===c);
-    return`<section class="folder"><h2>${T.cats[c][0]}<small>${T.cats[c][1]}</small></h2><div class="grid">${list.map(a=>`<button class="app" type="button" data-id="${a.id}"><span class="ico" style="color:var(--${a.c})">${svg(a.g)}</span><span>${T.apps[a.id].n}</span></button>`).join('')}</div></section>`}).join('');
+    return`<section class="folder"><h2><span class="fi" style="color:var(--${c})">${svg(CATI[c])}</span><span>${T.cats[c][0]} <small>${T.cats[c][1]}</small></span></h2><div class="grid">${list.map(a=>`<button class="app" type="button" data-id="${a.id}"><span class="ico" style="color:var(--${a.c})">${svg(a.g)}</span><span>${T.apps[a.id].n}</span></button>`).join('')}</div></section>`}).join('');
 }
 /* Confirmation avant tout appel */
 function ask(a){
