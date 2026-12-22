@@ -26,10 +26,15 @@ En français, allemand, italien, anglais et romanche.
 
 Ouvrez l'adresse de l'appli, puis :
 
-- **iPhone (Safari)** : bouton Partager, puis « Sur l'écran d'accueil ».
+- **iPhone (Safari)** :
+  1. touchez le bouton Partager (le carré avec une flèche vers le haut) ; s'il n'est pas visible, touchez d'abord « ••• » ;
+  2. touchez « Sur l'écran d'accueil », puis « Ajouter » ;
+  3. ouvrez ensuite toujours l'appli avec sa nouvelle icône.
 - **Android (Chrome)** : bouton « Installer » dans l'appli, ou menu ⋮, puis « Installer l'application » / « Ajouter à l'écran d'accueil ».
 
 Une fois ouverte une première fois, l'appli fonctionne **sans Internet**.
+
+**Sur iPhone, installez l'appli avant de remplir la fiche médicale.** Dans Safari, la fiche peut être effacée si l'appli n'est pas ouverte pendant 7 jours ; installée sur l'écran d'accueil, elle est gardée. Safari et l'icône de l'écran d'accueil ne gardent pas forcément les mêmes données : une fiche faite dans Safari peut ne pas apparaître dans l'appli installée. L'appli le rappelle dans la fiche tant qu'elle n'est pas installée.
 
 ## Vie privée
 
@@ -41,6 +46,7 @@ Ces points se lisent aussi dans l'appli, même hors ligne : **Outils → Confide
 - La fiche médicale et les photos de documents sont chiffrées sur le téléphone (AES-GCM 256 bits, clé tirée du code par PBKDF2-SHA256, 600 000 tours). Le code n'est enregistré nulle part : **s'il est oublié, la fiche ne peut pas être récupérée.**
 - Option : la personne peut choisir, **case par case**, les infos vitales que les secours pourront lire sans code (groupe sanguin, allergies, traitements, antécédents, implants, personnes à prévenir). Rien n'est coché au départ, et l'appli montre la liste exacte de ce qui sera visible avant de valider. Ces infos-là ne sont pas chiffrées : n'importe qui tenant le téléphone peut les lire.
 - Les photos de documents ne sont déchiffrées que pour être affichées, et effacées de la mémoire de la page dès qu'on ferme la visionneuse, qu'on change d'onglet ou qu'on verrouille la fiche.
+- L'appli demande au navigateur de **garder la fiche** même quand le téléphone manque de place (le navigateur peut refuser). Sur iPhone, installez-la sur l'écran d'accueil (voir plus haut).
 - Aucun système n'est impossible à pirater : un code long (une petite phrase) est bien plus sûr que 6 chiffres, et le téléphone lui-même doit être verrouillé.
 
 ### Politique de sécurité du contenu
@@ -49,14 +55,17 @@ Ces points se lisent aussi dans l'appli, même hors ligne : **Outils → Confide
 
 Limites connues :
 
-- la règle doit autoriser `'unsafe-inline'` pour les scripts et les styles, parce que tout le code de l'appli est écrit directement dans `index.html`. Pour s'en passer, il faudrait sortir le code dans des fichiers `.js` et `.css` séparés ;
+- les scripts ne sont acceptés que s'ils viennent de fichiers de l'appli (`script-src 'self'`) : un script glissé dans la page ne serait pas exécuté ;
+- la règle doit encore autoriser `'unsafe-inline'` pour les **styles**, parce que l'appli colore ses icônes avec des attributs `style`. C'est beaucoup moins risqué que pour les scripts ;
+- une balise de ce type ne peut pas interdire d'afficher l'appli dans un cadre d'un autre site (`frame-ancestors`), et GitHub Pages ne permet pas d'envoyer cette règle autrement ;
 - une règle de ce type n'empêche pas une page de changer d'adresse : elle réduit les risques, elle ne les supprime pas.
 
 ## Pour les développeurs
 
 Site statique, sans dépendance ni étape de construction :
 
-- `index.html` : toute l'appli (HTML, CSS, JavaScript).
+- `index.html` : la page et ses styles (CSS). Aucun script n'y est écrit directement.
+- `js/icons.js` : les pictogrammes ; `js/data.js` : la liste des applis et les numéros suisses ; `js/app.js` : le code de l'appli.
 - `lang/*.js` : les textes de chaque langue.
 - `sw.js` : met l'appli en mémoire pour le mode hors ligne. **À chaque nouvelle version, changer `VERSION` dans `sw.js`**, sinon les téléphones gardent l'ancienne.
 - `manifest.webmanifest`, `icons/` : installation sur l'écran d'accueil.
