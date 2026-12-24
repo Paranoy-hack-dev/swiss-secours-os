@@ -19,6 +19,7 @@ En français, allemand, italien, anglais et romanche.
 - **Heures pour les secours** : des boutons notent l'heure de chaque geste (secours appelés, massage commencé, garrot posé…), avec des minuteurs (crise de convulsions, refroidissement d'une brûlure) et le rythme du massage cardiaque.
 - **Numéros d'urgence suisses** avec confirmation avant l'appel.
 - **Lampe avec le flash du téléphone** (et signal SOS en morse), sirène, rythme RCP, liste de provisions.
+- **Sirènes d'alarme suisses** : un bouton fait entendre une imitation de l'alarme générale et de l'alarme-eau, pour savoir les reconnaître (son créé par l'appli, pas un enregistrement officiel).
 - **Brûlures par degré** : que faire selon la gravité (1er, 2e, 3e degré) et quand appeler le 144.
 - **Fiche médicale chiffrée** : protégée par un code choisi par la personne.
 

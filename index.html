@@ -115,6 +115,9 @@ ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0
 ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--cc2);color:var(--bg);font:800 22px "Barlow Semi Condensed",sans-serif}
 ol.steps b{display:block;font-size:18px;line-height:1.25;margin-top:2px}
 ol.steps span{color:var(--soft)}
+/* Bouton pour écouter un signal de sirène, sous l'alarme en question */
+.sbtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:48px;padding:0 18px 0 14px;border-radius:14px;border:2px solid var(--cc2);background:var(--bg);color:var(--ink);font-weight:700;font-size:16px}.sbtn em{font-style:normal}.sbtn.on{background:var(--cc2);color:var(--bg)}
+.snote{display:block;margin-top:6px;font-size:14px;line-height:1.35;color:var(--soft)}
 .no{margin-top:26px;border:2px solid var(--cc2);border-radius:20px;padding:16px 18px}
 .no h3{margin:0 0 8px;font-size:22px}
 .no ul{margin:0;padding-left:1.2em;display:grid;gap:6px}

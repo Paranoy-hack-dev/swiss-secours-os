@@ -164,6 +164,7 @@ function open(id,push=true){
   const sm=id==='bilan';
   $('wc').innerHTML=`<div class="hero${sm?' sm':''}"><div class="wrap">${sm?'':art(a)}<div><h1>${x.n}</h1><p>${a.t?T.sub[id]:x.s}</p>${a.call?`<div class="calls">${callBtns(a.call)}</div><p class="prox"><svg class="g" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>${T.PR.fiche}</span></p><p class="beta"><b class="tst">${T.BETA.tag}</b><strong>${T.BETA.title}</strong><span>${T.BETA.fiche}</span></p>`:''}</div></div></div><div class="body">${a.t?'<div class="tool" id="tool"></div>':(JR[id]?'<section class="jr" id="jr"></section>':'')+steps(x)}</div>`;
   if(a.t)TOOLS[id]($('tool'));else if(JR[id])stopTool=journal($('jr'),id);
+  if(!a.t&&ALSND[id]){const s=stopTool,d=sirens($('wc'),ALSND[id]);stopTool=()=>{s();d()}}
   w.classList.add('on');$('home').inert=true;
   if(push){w.scrollTop=0;$('back').focus({preventScroll:true})}
   if(push&&location.hash.slice(1)!==id)location.hash=id;
@@ -199,12 +200,35 @@ function sound(k){
   if(k==='siren'){s=new Float32Array(SR*4);let ph=0;for(let i=0;i<s.length;i++){const f=1050-450*Math.cos(Math.PI*i/SR);ph+=f/SR;s[i]=ph%1<.5?.9:-.9}}
   else if(k==='sos'){const u=Math.floor(SR*.2);s=new Float32Array(MORSE.reduce((a,x)=>a+(x||1),0)*u);let p=0;for(const x of MORSE){if(x)tone(s,p,x*u,2200,.9);p+=(x||1)*u}}
   else if(k==='tick'){s=new Float32Array(Math.floor(SR*.06));for(let i=0;i<s.length;i++)s[i]=Math.sin(2*Math.PI*1500*i/SR)*.9*Math.exp(-i/(SR*.015))}
+  /* Sirènes suisses, imitées (pas d'enregistrement officiel) : alarme générale = son qui monte et descend (extrait de 16 s),
+     alarme-eau = son grave continu de 20 s. Quelques harmoniques pour que le son passe sur un haut-parleur de téléphone. */
+  else if(k==='agen'||k==='aeau'){const gen=k==='agen',d=gen?16:20,fd=gen?.6:.8;s=new Float32Array(SR*d);let ph=0;
+    for(let i=0;i<s.length;i++){const t=i/SR,f=gen?475-125*Math.cos(Math.PI*t/2):280;ph+=f/SR;const x=2*Math.PI*ph;
+      s[i]=(Math.sin(x)+.45*Math.sin(3*x)+.25*Math.sin(5*x)+.12*Math.sin(7*x))*.55*Math.min(1,t/fd,(d-t)/fd)}}
   else{s=new Float32Array(Math.floor(SR*.45));for(let i=0;i<s.length;i++)s[i]=Math.sin(2*Math.PI*600*i/SR)*.8*Math.min(1,(s.length-i)/(SR*.05))}
   return SND[k]=wav(s)}
 const media=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}};
 let AU=null;
 function loop(k,onErr){stopLoop();media();AU=new Audio(sound(k));AU.loop=true;AU.volume=1;const p=AU.play();if(p&&p.catch)p.catch(onErr)}
 function stopLoop(){if(AU){AU.pause();AU.removeAttribute('src');AU.load();AU=null}}
+/* Écouter un signal de sirène dans une fiche : un seul son à la fois, arrêté en quittant la fiche */
+let DEMO=null;
+function demoStop(){if(!DEMO)return;const d=DEMO;DEMO=null;d.a.pause();d.a.removeAttribute('src');d.a.load();d.done(false)}
+function demoPlay(k,done){demoStop();stopLoop();media();const a=new Audio(sound(k)),me={a,done};DEMO=me;
+  const end=err=>{if(DEMO===me){DEMO=null;done(err)}};a.onended=()=>end(false);const p=a.play();if(p&&p.catch)p.catch(()=>end(true))}
+const ALSND={alarme:[[0,'agen','gen'],[2,'aeau','eau']]};
+const PLAYI='<svg class="g" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M7 4.5v15l13-7.5z"/></svg>',STOPI='<svg class="g" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
+function sirens(el,list){
+  const A=T.AL,lis=el.querySelectorAll('ol.steps > li');
+  const mark=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.innerHTML=(on?STOPI:PLAYI)+`<em>${on?A.stop:A.play}</em>`};
+  list.forEach(([i,k,n])=>{const li=lis[i];if(!li)return;li.firstElementChild.insertAdjacentHTML('beforeend',`<button class="sbtn" type="button" data-snd="${k}"></button><small class="snote">${A[n]}</small>`);mark(li.querySelector('.sbtn'),false)});
+  el.querySelectorAll('.sbtn').forEach(b=>b.onclick=()=>{
+    if(b.classList.contains('on')){demoStop();return}
+    el.querySelectorAll('.sbtn.on').forEach(x=>mark(x,false));
+    const st=b.parentNode.querySelector('.snote');
+    mark(b,true);demoPlay(b.dataset.snd,err=>{if(b.isConnected){mark(b,false);if(err)st.textContent=T.F.noSound}})});
+  return demoStop;
+}
 const beep=k=>{try{media();const a=new Audio(sound(k));const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}};
 /* Flash de l'appareil photo (Android/Chrome ; pas accessible sur tous les téléphones) */
 let TORCH=null;
