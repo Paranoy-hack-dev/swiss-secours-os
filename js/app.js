@@ -54,7 +54,7 @@ function vocab(){
   const N=apps.length,W=new Map();df.forEach((d,w)=>W.set(w,.4+Math.log(N/d)/Math.log(N)));
   return VOC={apps,W,words:[...df.keys()]};
 }
-const PRIO=['arret-cardiaque','infarctus','avc','respiration','etouffement','hemorragie','allergie','inconscient','convulsions','intoxication','brulure','traumatisme'];
+const PRIO=['arret-cardiaque','infarctus','avc','respiration','etouffement','noyade','hemorragie','allergie','inconscient','convulsions','diabete','intoxication','brulure','traumatisme'];
 const pr=id=>{const i=PRIO.indexOf(id);return i<0?99:i};
 function match(q,max=6){
   const qt=[...new Set(toks(q))],qs=flat(q);if(!qt.length)return[];
@@ -241,7 +241,7 @@ function cpr(el,onStart){
   return stop;
 }
 /* Heures pour les secours : boutons qui notent l'heure, minuteurs (crise, refroidissement), rythme RCP */
-const JR={'arret-cardiaque':{cpr:1,ev:['found','call','cpr','aed','shock','breathes']},infarctus:{ev:['onset','call','med']},respiration:{ev:['onset','inh','call']},etouffement:{cpr:2,ev:['onset','call','out','uncons']},hemorragie:{ev:['press','tq','call']},brulure:{cool:20,ev:['onset','cool','call']},avc:{ev:['onset','call']},inconscient:{cpr:2,ev:['found','pls','call','check']},convulsions:{sz:1,ev:['call']},allergie:{ev:['onset','adr','call']},traumatisme:{ev:['fall','call','rega']},electrisation:{cpr:2,ev:['power','call','cpr']},intoxication:{ev:['ingest','tox','call']},monoxyde:{ev:['evac','call']}};
+const JR={'arret-cardiaque':{cpr:1,ev:['found','call','cpr','aed','shock','breathes']},diabete:{sug:15,ev:['onset','sugar','call','uncons']},noyade:{cpr:2,ev:['water','call','cpr','aed','breathes','pls']},infarctus:{ev:['onset','call','med']},respiration:{ev:['onset','inh','call']},etouffement:{cpr:2,ev:['onset','call','out','uncons']},hemorragie:{ev:['press','tq','call']},brulure:{cool:20,ev:['onset','cool','call']},avc:{ev:['onset','call']},inconscient:{cpr:2,ev:['found','pls','call','check']},convulsions:{sz:1,ev:['call']},allergie:{ev:['onset','adr','call']},traumatisme:{ev:['fall','call','rega']},electrisation:{cpr:2,ev:['power','call','cpr']},intoxication:{ev:['ingest','tox','call']},monoxyde:{ev:['evac','call']}};
 const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const since=ms=>{const s=Math.max(0,Math.floor(ms/1000));return s<60?s+' s':s<3600?Math.floor(s/60)+' min':Math.floor(s/3600)+' h '+String(Math.floor(s%3600/60)).padStart(2,'0')};
 const CLK='<svg class="g" width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="17"/><path d="M24 16v10l7 5M19 5h10"/></svg>';
@@ -252,7 +252,9 @@ function journal(el,id){
   if(log.length&&Date.now()-Math.max(...log.map(e=>e.t))>12*3600e3){log=[];localStorage.removeItem(key)}
   const save=()=>sv(key,log);
   let stopCpr=()=>{},armed=false,szB=false,coolB=false;
-  el.innerHTML=`<h3 class="jh">${CLK}<span>${J.jt}</span></h3>${cf.cpr?'<div class="jcpr" id="jcpr"></div>':''}${cf.sz?'<button class="btn jsz" id="jsz" type="button"></button><p class="jbig" id="jszt"></p>':''}${cf.cool?'<p class="jbig" id="jcool"></p>':''}<p class="jalert" id="jal" role="alert"></p><div class="jb" id="jb">${cf.ev.map(k=>`<button type="button" class="jbtn" data-k="${k}"><span aria-hidden="true">+</span>${J.ev[k]}</button>`).join('')}</div><ol class="jl" id="jl"></ol><div class="row"><button class="btn sm" id="ju" type="button">${J.undo}</button><button class="btn sm" id="jx" type="button">${J.clear}</button></div><p class="hint">${J.jtxt}</p>`;
+  /* Minuteur après un geste : refroidissement d'une brûlure (20 min), contrôle après le sucre (15 min) */
+  const TM=cf.cool?{k:'cool',m:cf.cool,l:J.coolLeft,d:J.coolDone}:cf.sug?{k:'sugar',m:cf.sug,l:J.sugLeft,d:J.sugDone}:null;
+  el.innerHTML=`<h3 class="jh">${CLK}<span>${J.jt}</span></h3>${cf.cpr?'<div class="jcpr" id="jcpr"></div>':''}${cf.sz?'<button class="btn jsz" id="jsz" type="button"></button><p class="jbig" id="jszt"></p>':''}${TM?'<p class="jbig" id="jcool"></p>':''}<p class="jalert" id="jal" role="alert"></p><div class="jb" id="jb">${cf.ev.map(k=>`<button type="button" class="jbtn" data-k="${k}"><span aria-hidden="true">+</span>${J.ev[k]}</button>`).join('')}</div><ol class="jl" id="jl"></ol><div class="row"><button class="btn sm" id="ju" type="button">${J.undo}</button><button class="btn sm" id="jx" type="button">${J.clear}</button></div><p class="hint">${J.jtxt}</p>`;
   const szRun=()=>{for(let i=log.length-1;i>=0;i--){if(log[i].k==='sze')return null;if(log[i].k==='szs')return log[i]}return null};
   const upd=()=>{
     const now=Date.now();let al='';
@@ -261,8 +263,8 @@ function journal(el,id){
       put('jsz',r?J.ev.sze:J.ev.szs);b.classList.toggle('main',!r);b.classList.toggle('live',!!r);
       put('jszt',r?`${J.szRun} <b>${mmss(s)}</b>`:'',1);
       if(r&&s>=300){al=J.szLong;if(!szB){szB=true;beep('breath')}}else szB=false}
-    if(cf.cool){const c=[...log].reverse().find(e=>e.k==='cool');let h='';
-      if(c){const left=cf.cool*60-Math.floor((now-c.t)/1000);h=left>0?`${J.coolLeft} <b>${mmss(left)}</b>`:J.coolDone;
+    if(TM){const c=[...log].reverse().find(e=>e.k===TM.k);let h='';
+      if(c){const left=TM.m*60-Math.floor((now-c.t)/1000);h=left>0?`${TM.l} <b>${mmss(left)}</b>`:TM.d;
         if(left<=0&&left>-3&&!coolB){coolB=true;beep('breath')}if(left>0)coolB=false}
       put('jcool',h,1)}
     put('jal',al);

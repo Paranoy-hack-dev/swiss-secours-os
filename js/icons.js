@@ -33,6 +33,8 @@ carte:'<rect x="4" y="10" width="40" height="30" rx="4"/><path d="M14 19v10M9 24
 alarme:'<path class="f" d="M14 31a10 10 0 0 1 20 0z"/><path d="M9 35h30M24 35v8M17 43h14M24 6v6M9 12l4 4M39 12l-4 4M5 24h5M38 24h5"/>',
 motiv:'<path d="M24 27s-8-5-8-10.5a4.2 4.2 0 0 1 8-2 4.2 4.2 0 0 1 8 2C32 22 24 27 24 27z"/><path d="M5 30c3 0 5 1.5 7 4l3 3h11a3 3 0 0 0 0-6h-6M26 34l9-6a3 3 0 0 1 4 4.5L30 40H14"/>',
 cadenas:'<rect x="10" y="21" width="28" height="21" rx="4"/><path d="M16 21v-6a8 8 0 0 1 16 0v6M24 29v5"/>',
+sucre:'<path class="f" d="M15 5c5 7 9 12 9 18a9 9 0 0 1-18 0c0-6 4-11 9-18z"/><path d="M26 28l9-4.5 9 4.5-9 4.5zM26 28v10l9 4.5 9-4.5V28M35 32.5v10"/>',
+noyade:'<circle cx="18" cy="23" r="6"/><path d="M26 27l7-16"/><circle class="f" cx="34" cy="8" r="3"/><path d="M4 32c4-3 6-3 10 0s6 3 10 0 6-3 10 0 6 3 10 0M4 41c4-3 6-3 10 0s6 3 10 0 6-3 10 0 6 3 10 0"/>',
 croix:'<path d="M19 7h10v12h12v10H29v12H19V29H7V19h12z"/>',
 boite:'<rect x="5" y="16" width="38" height="25" rx="4"/><path d="M17 16v-5h14v5M5 27h38M20 27v5h8v-5"/>',
 danger:'<path d="M24 6 44 41H4z"/><path d="M24 19v10M24 34.5v.5"/>',

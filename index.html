@@ -78,6 +78,10 @@ svg.g .f{fill:currentColor;stroke:none}
 .app span{font-size:14px;font-weight:600;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .none{display:none;text-align:center;padding:28px 12px;font-size:18px}
 .note{font-size:14px;opacity:.85;text-align:center;margin:26px auto 0;max-width:640px}
+/* Carré réservé tout en bas de l'accueil, vide pour l'instant : logo d'un partenaire ou code TWINT pour soutenir l'appli.
+   Pour le remplir : mettre l'image dans img/ (fichier local, rien de chargé depuis Internet), la placer dans #slot
+   et ajouter le fichier à FILES dans sw.js. Jamais sur les écrans d'urgence. */
+.slot{width:160px;height:160px;margin:28px auto 0;border-radius:20px;border:2px dashed rgba(255,255,255,.5);background:rgba(255,255,255,.06)}
 
 /* Dock */
 .dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;display:flex;gap:8px;padding:8px;border-radius:26px;background:rgba(40,0,6,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);width:min(calc(100% - 24px),560px)}
@@ -363,6 +367,7 @@ details.sec ul{margin:4px 0 0;padding-left:20px;color:var(--soft);display:grid;g
     <div id="folders"></div>
     <p class="none" id="none"><span id="noneT">Aucune fiche ne correspond. En cas de doute, appelez le</span> <b>112</b>.</p>
     <p class="note" id="note">Ces fiches rappellent les gestes de base&nbsp;: elles ne remplacent ni l'appel aux secours ni une formation aux premiers secours. Appelez d'abord, puis suivez les consignes de l'opérateur.</p>
+    <div class="slot" id="slot" aria-hidden="true"></div>
   </div>
   <nav class="dock" id="dock" aria-label="Numéros d'urgence"></nav>
 </div>
