@@ -252,3 +252,5 @@ window.L.rm.SY.diabete="diabetes, diabetic, zutger, mancanza da zutger, hipoglic
 Object.assign(window.L.rm.J.ev,{"sugar": "Zutger dà", "water": "Ord l'aua"});window.L.rm.J.sugLeft="Controllar puspè en";window.L.rm.J.sugDone="15 minutas passadas: va i meglier? Uschiglio puspè dar zutger e telefonar al 144.";
 /* Écouter les signaux de sirène (fiche Sirènes d'alarme) */
 window.L.rm.AL={"play": "Tadlar il signal", "stop": "Fermar il tun", "gen": "Tun imità da l'app, 16 secundas: il signal vair dura 1 minuta e po tunar in pau auter.", "eau": "Tun imità da l'app: il signal vair repeta quest tun bass 12 giadas, cun 10 secundas pausa, e po tunar in pau auter."};
+/* Recherche : expressions parlées en plus (phrases en vrac) */
+(function(S,a){for(const k in a)S[k]=(S[k]?S[k]+', ':'')+a[k]})(window.L.rm.SY,{"incendie": "fima, i fima, fimar, plain fim, fieu en la cuschina", "etouffement": "engulà insatge, engulà insatge e na respira betg", "brulure": "furn, brischà vi dal furn", "noyade": "en il lai, na sa mova betg pli en l aua", "allergie": "piztgada e respira mal"});

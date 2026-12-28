@@ -18,8 +18,15 @@ const txt=(id,v)=>{const e=$(id);if(e)e.textContent=v};
 /* Recherche par symptômes : mots-clés des 5 langues, mélangés.
    Permissive : un seul mot suffit (« pain », « mal », « Blut »), mot en cours de frappe, fautes de frappe, pluriels.
    Les mots rares (« poitrine ») pèsent plus que les mots fréquents (« mal »). */
-const STOP=new Set('terre les des une est sur dans avec pour par mon mes son ses qui que elle ils nous vous ont tout tres mais aux the and with has have was his her its are can der die das und ist ein eine mit von hat sich auf den dem ich che per con una del della sono gli cun dal dals ina las ils'.split(' '));
+const STOP=new Set('terre les des une est sur dans avec pour par mon mes son ses qui que elle ils nous vous ont tout tres mais aux the and with has have was his her its are can der die das und ist ein eine mit von hat sich auf den dem ich che per con una del della sono gli cun dal dals ina las ils moi toi lui mich mir ihn ihm sie him she hes shes mio mia suo sua lei jau'.split(' '));
 const KEEP=new Set(['co']);
+/* Les gens écrivent ou dictent des phrases en vrac. Deux sortes de mots y trompaient la recherche :
+   - négations et mots vagues (« pas », « plus », « nicht », « keine », « something ») : seuls, ils ne disent rien ;
+     ils comptent seulement dans une expression connue (« ne respire plus », « keine Luft ») ;
+   - appels à l'aide et mots de panique (« aidez-moi », « vite », « help ») : ils comptent peu, pour que le symptôme décrit ensuite passe avant ;
+     seuls, ils mènent encore à « Passer l'alerte ». */
+const ONLYPH=new Set('pas plus rien jamais chose truc nicht mehr kein keine keinen keiner nichts etwas non piu niente qualcosa not cant dont wont isnt doesnt isn doesn don won aren wasn didn couldn nothing something anymore betg pli nagut insatge pris'.split(' '));
+const SOFT=new Set('aide aidez aider secours help hilfe aiuto agid vite schnell presto quick hurry svelt urgence urgent notfall emergency emergenza urgenza'.split(' '));
 const toks=s=>norm(s).replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>(w.length>2||KEEP.has(w))&&!STOP.has(w));
 const flat=s=>' '+norm(s).replace(/[^a-z0-9]+/g,' ').trim()+' ';
 /* distance d'édition bornée (fautes de frappe) */
@@ -63,9 +70,10 @@ function match(q,max=6){
   /* pour chaque mot tapé : les mots du vocabulaire qui lui correspondent, avec leur qualité */
   const hits=qt.map(w=>{const m=new Map();let top=0;for(const v of V.words){const x=mq(w,v,typing&&w===last);if(x){m.set(v,x);if(x>top)top=x}}
     if(top>=.9)for(const[v,x]of m)if(x<.9)m.delete(v);return m});
+  const onlyph=qt.every(w=>ONLYPH.has(w));  /* phrase faite seulement de petits mots (« na po betg ir ») : on les compte quand même */
   const res=V.apps.map(a=>{
     let sc=0,best=0;
-    for(const m of hits){let b=0;for(const[v,x]of m){const n=a.tf.get(v);if(n){const g=x*V.W.get(v)*(1+.12*Math.min(n,5));if(g>b)b=g}}sc+=b}
+    hits.forEach((m,i)=>{const w=qt[i];if(ONLYPH.has(w)&&!onlyph)return;let b=0;for(const[v,x]of m){const n=a.tf.get(v);if(n){const g=x*V.W.get(v)*(1+.12*Math.min(n,5));if(g>b)b=g}}sc+=SOFT.has(w)?b*.3:b});
     if(!sc)return{id:a.id,sc:0};
     for(const k of a.ph)if(k.t.length>1&&k.t.every(t=>hits.some(m=>m.has(t)))){const g=.5*k.t.length+(qs.includes(k.p)?.6:0);if(g>best)best=g}
     return{id:a.id,sc:(sc+best)*(a.tool?.7:1),b:a.names.includes(qs)?3:0};
