@@ -124,7 +124,7 @@ function dock(){
 }
 /* Tuiles de l'accueil : bilan rapide et fiche médicale (à la place de l'heure) */
 function fcard(){
-  txt('bilT',T.apps.bilan.n);txt('bilS',T.B.tile);txt('proT',T.PR.home);txt('tstripT',T.BETA.title);txt('tstripS',T.BETA.home);
+  txt('bilT',T.apps.bilan.n);txt('bilS',T.B.tile);txt('proT',T.PR.home);txt('tstripT',T.BETA.homeT);txt('tstripU',T.BETA.upd);txt('tstripS',T.BETA.home);txt('slotT',T.SL);
   const H=T.H,pub=ld('sos.pub',null),sang=pub&&typeof pub.sang==='string'?pub.sang.trim():'';
   txt('fcT',T.apps.fiche.n);txt('fcS',ld('sos.vault',null)?H.ready:H.empty);
   const b=$('fcB');b.hidden=!sang;b.innerHTML=sang?`<small>${T.F.f.sang}</small>${esc(sang.slice(0,8))}`:'';
