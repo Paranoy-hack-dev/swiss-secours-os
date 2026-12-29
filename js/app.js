@@ -580,6 +580,11 @@ fiche(el){
   }
   draw();
 },
+applis(el){
+  const A=T.AP,L0=lang;
+  el.innerHTML=`<p class="tip">${A.intro}</p><div class="apl">${LINKS.map(([k,u])=>{const[t,d]=A.l[k],url=u&&(typeof u==='string'?u:u[L0]||u.fr),host=url&&new URL(url).hostname.replace(/^www\./,'');
+    return`<section><h4>${t}</h4><p>${d}</p>${url?`<a class="btn sm" href="${url}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${A.open} ${host} ↗</a>`:''}</section>`}).join('')}</div>`;
+},
 confidentialite(el){
   el.innerHTML=`<div class="pvl">${T.PV.map(x=>{const[t,d]=x.split('|');return`<section><h4>${t}</h4><p>${d}</p></section>`}).join('')}</div>`;
 },
