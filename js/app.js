@@ -11,7 +11,7 @@ const svg=g=>`<svg class="g" width="48" height="48" viewBox="0 0 48 48" aria-hid
 const nav=(navigator.languages||[navigator.language||'']).map(x=>x.slice(0,2).toLowerCase()).find(x=>LANGS.includes(x));
 let lang=ld('sos.lang',nav||'fr');if(!L[lang])lang='fr';
 let T=L[lang];
-let state={app:'',q:''};let stopTool=()=>{};
+let state={app:'',q:'',age:'a'};let stopTool=()=>{};
 const txt=(id,v)=>{const e=$(id);if(e)e.textContent=v};
 
 /* ---------- Accueil ---------- */
@@ -82,8 +82,20 @@ function match(q,max=6){
   const top=Math.max(...res.map(x=>x.sc));
   return res.filter(x=>x.b||x.sc>=top*.45).sort((x,y)=>y.sc+y.b-x.sc-x.b||pr(x.id)-pr(y.id)).slice(0,max).map(x=>x.id);
 }
+/* Fiches par âge (Adulte / Enfant / Bébé) : textes dans apps[id].v = {e:{st,no,tip}, b:{…}}.
+   La recherche repère l'âge (« mon bébé », « Kind », « 6 mois », « 3 ans ») pour ouvrir le bon onglet. */
+const AGEW={b:new Set('bebe bebes nourrisson nourrissons baby babys babies saugling sauglinge neugeborenes neugeborene neugeboren lattante lattanti neonato neonata infant infants newborn poppin poppins'.split(' ')),
+  e:new Set('enfant enfants gamin gamine gosse fils fille fillette garcon bambin kind kinder kindes sohn tochter madchen bub bueb chind meitli bambino bambina bambini bimbo bimba figlio figlia ragazzino ragazzina child children kid kids daughter boy girl toddler uffant uffants figl matta'.split(' '))};
+function ageOf(q){
+  const s=flat(q);let m=s.match(/ (\d+) ?(mois|monate?n?|mesi|mese|months?|mais) /);
+  if(m)return +m[1]<12?'b':'e';
+  m=s.match(/ (\d+) ?(ans?|jahre?n?|jahrig\w*|anni|anno|years?|yrs?|onns?) /);
+  if(m)return +m[1]<1?'b':+m[1]<13?'e':'a';
+  const w=s.trim().split(' ');
+  return w.some(x=>AGEW.b.has(x))?'b':w.some(x=>AGEW.e.has(x))||/ (my|our|his|her|their) sons? /.test(s)?'e':'a';
+}
 const short=id=>{const x=T.apps[id],s=x.s||T.sub[id]||'';const i=s.indexOf('. ');return i>0?s.slice(0,i+1):s};
-const row=id=>{const a=APPS.find(x=>x.id===id);return`<button class="ri" type="button" data-id="${id}"><span class="ico" style="color:var(--${a.c})">${svg(a.g)}</span><span><b>${T.apps[id].n}</b><small>${short(id)}</small></span><i aria-hidden="true">›</i></button>`};
+const row=id=>{const a=APPS.find(x=>x.id===id),g=T.apps[id].v?ageOf(state.q):'a';return`<button class="ri" type="button" data-id="${id}" data-age="${g}"><span class="ico" style="color:var(--${a.c})">${svg(a.g)}</span><span><b>${T.apps[id].n}${g!=='a'?`<em class="agb">${T.AGE[g][0]}</em>`:''}</b><small>${short(id)}</small></span><i aria-hidden="true">›</i></button>`};
 const chips=()=>`<b>${T.S.exT}</b>${T.S.ex.map(x=>`<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}`;
 function results(){
   const S=T.S,m=match(state.q);
@@ -161,27 +173,34 @@ function callBtns(roles){
 function art(a){
   return`<svg class="art" viewBox="0 0 200 200" aria-hidden="true"><g fill="#fff"><circle cx="100" cy="100" r="98" opacity=".08"/><circle cx="100" cy="100" r="80" opacity=".12"/><ellipse cx="100" cy="176" rx="54" ry="8" fill="#000" opacity=".18"/><circle cx="100" cy="98" r="62"/></g><g stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"><path d="M100 12v10M24 56l9 5M176 56l-9 5M30 150l8-5M170 150l-8-5"/></g><g transform="translate(58 56) scale(1.75)" style="color:${HC[a.c]};--tile:#fff">${svg(a.g)}</g></svg>`;
 }
-function open(id,push=true){
+function open(id,push=true,age){
   const a=APPS.find(x=>x.id===id);if(!a)return close(false);
   const x=T.apps[id];
+  const g=x.v?(age&&age in x.v?age:age==='a'?'a':state.app===id&&state.age||'a'):'a';  /* même fiche (langue, retour) : on garde l'onglet */
   stopTool(id);stopTool=()=>{};
-  state.app=id;
+  state.app=id;state.age=g;
   const w=$('win');
   w.style.setProperty('--cc',HC[a.c]);w.style.setProperty('--cc2',`var(--${a.c})`);
   $('wt').textContent=x.n;
   const sm=id==='bilan';
-  $('wc').innerHTML=`<div class="hero${sm?' sm':''}"><div class="wrap">${sm?'':art(a)}<div><h1>${x.n}</h1><p>${a.t?T.sub[id]:x.s}</p>${a.call?`<div class="calls">${callBtns(a.call)}</div><p class="prox"><svg class="g" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>${T.PR.fiche}</span></p><p class="beta"><b class="tst">${T.BETA.tag}</b><strong>${T.BETA.title}</strong><span>${T.BETA.fiche}</span></p>`:''}</div></div></div><div class="body">${a.t?'<div class="tool" id="tool"></div>':(JR[id]?'<section class="jr" id="jr"></section>':'')+steps(x)}</div>`;
+  $('wc').innerHTML=`<div class="hero${sm?' sm':''}"><div class="wrap">${sm?'':art(a)}<div><h1>${x.n}</h1><p>${a.t?T.sub[id]:x.s}</p>${a.call?`<div class="calls">${callBtns(a.call)}</div><p class="prox"><svg class="g" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>${T.PR.fiche}</span></p><p class="beta"><b class="tst">${T.BETA.tag}</b><strong>${T.BETA.title}</strong><span>${T.BETA.fiche}</span></p>`:''}</div></div></div><div class="body">${a.t?'<div class="tool" id="tool"></div>':ages(x,g)+(JR[id]?'<section class="jr" id="jr"></section>':'')+`<div id="stp">${steps(x,g)}</div>`}</div>`;
+  if(x.v)$('wc').querySelector('.age').onclick=e=>{const b=e.target.closest('[data-age]');if(!b||b.getAttribute('aria-selected')==='true')return;
+    state.age=b.dataset.age;$('wc').querySelectorAll('.age [data-age]').forEach(c=>{c.setAttribute('aria-selected',c===b);c.tabIndex=c===b?0:-1});$('stp').innerHTML=steps(x,state.age)};
+  if(x.v)$('wc').querySelector('.age').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const t=[...$('wc').querySelectorAll('.age [data-age]')],i=t.indexOf(document.activeElement);
+    if(i<0)return;e.preventDefault();const n=t[(i+d+3)%3];n.click();n.focus()};
   if(a.t)TOOLS[id]($('tool'));else if(JR[id])stopTool=journal($('jr'),id);
   if(!a.t&&ALSND[id]){const s=stopTool,d=sirens($('wc'),ALSND[id]);stopTool=()=>{s();d()}}
   w.classList.add('on');$('home').inert=true;
   if(push){w.scrollTop=0;$('back').focus({preventScroll:true})}
   if(push&&location.hash.slice(1)!==id)location.hash=id;
 }
-function steps(x){
-  const u=T.ui;
+const ages=(x,g)=>x.v?`<div class="agew"><p class="agt" id="agt">${T.AGE.t}</p><div class="seg age" role="tablist" aria-labelledby="agt">${['a','e','b'].map(k=>`<button type="button" role="tab" data-age="${k}" aria-selected="${k===g}" aria-controls="stp" tabindex="${k===g?0:-1}"><span>${T.AGE[k][0]}</span><small>${T.AGE[k][1]}</small></button>`).join('')}</div></div>`:'';
+function steps(x,g='a'){
+  const u=T.ui,hd=x.v?`${u.todo} — ${T.AGE[g][0]}`:u.todo;
+  if(g!=='a'&&x.v&&x.v[g])x={...x,...x.v[g]};
   const lv=x.lv?`<section class="lv"><h3>${x.lvT}</h3><div class="lvg">${x.lv.map((l,i)=>`<article class="lv${i+1}"><h4>${l.t}</h4><p><small>${x.lvS}</small>${l.g}</p><p><small>${x.lvA}</small>${l.d}</p></article>`).join('')}</div></section>`:'';
   const call=x.call?`<div class="callbox"><h3>${x.callT}</h3><ul>${x.call.map(c=>`<li>${c}</li>`).join('')}</ul><a class="rcall hot" href="${tel(R.samu)}"><span>${T.nums[R.samu][0]}</span><strong>${R.samu}</strong></a></div>`:'';
-  return`<h3>${u.todo}</h3><ol class="steps">${x.st.map(s=>{const[t,d]=s.split('|');return`<li><div><b>${t}</b><span>${d}</span></div></li>`}).join('')}</ol>${lv}${call}${x.no?`<div class="no"><h3>${u.no}</h3><ul>${x.no.map(n=>`<li>${n}</li>`).join('')}</ul></div>`:''}${x.tip?`<p class="tip">${x.tip}</p>`:''}<p class="legal">${u.legal}</p>`;
+  return`<h3>${hd}</h3><ol class="steps">${x.st.map(s=>{const[t,d]=s.split('|');return`<li><div><b>${t}</b><span>${d}</span></div></li>`}).join('')}</ol>${lv}${call}${x.no?`<div class="no"><h3>${u.no}</h3><ul>${x.no.map(n=>`<li>${n}</li>`).join('')}</ul></div>`:''}${x.tip?`<p class="tip">${x.tip}</p>`:''}<p class="legal">${u.legal}</p>`;
 }
 function close(push=true){
   stopTool();stopTool=()=>{};
@@ -612,7 +631,7 @@ function start(d){
   $('folders').addEventListener('click',e=>{const b=e.target.closest('.app');if(b)open(b.dataset.id)});
   const pick=e=>{const c=e.target.closest('[data-ex]');if(!c)return false;state.q=c.dataset.ex;$('q').value=state.q;home();$('res').scrollIntoView({block:'nearest',behavior:'smooth'});$('res').querySelector('.ri')?.focus({preventScroll:true});return true};
   $('qex').addEventListener('click',pick);
-  $('res').addEventListener('click',e=>{if(pick(e))return;const b=e.target.closest('.ri');if(b)open(b.dataset.id)});
+  $('res').addEventListener('click',e=>{if(pick(e))return;const b=e.target.closest('.ri');if(b)open(b.dataset.id,true,b.dataset.age)});
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="tel:"]');if(!a||a.id==='cgo')return;e.preventDefault();ask(a)},true);
   $('cno').onclick=()=>{$('cfm').hidden=true};
   $('cgo').addEventListener('click',()=>setTimeout(()=>{$('cfm').hidden=true},800));
