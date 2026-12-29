@@ -184,17 +184,23 @@ function open(id,push=true,age){
   $('wt').textContent=x.n;
   const sm=id==='bilan';
   $('wc').innerHTML=`<div class="hero${sm?' sm':''}"><div class="wrap">${sm?'':art(a)}<div><h1>${x.n}</h1><p>${a.t?T.sub[id]:x.s}</p>${a.call?`<div class="calls">${callBtns(a.call)}</div><p class="prox"><svg class="g" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="stroke-width:2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>${T.PR.fiche}</span></p><p class="beta"><b class="tst">${T.BETA.tag}</b><strong>${T.BETA.title}</strong><span>${T.BETA.fiche}</span></p>`:''}</div></div></div><div class="body">${a.t?'<div class="tool" id="tool"></div>':ages(x,g)+(JR[id]?'<section class="jr" id="jr"></section>':'')+`<div id="stp">${steps(x,g)}</div>`}</div>`;
-  if(x.v)$('wc').querySelector('.age').onclick=e=>{const b=e.target.closest('[data-age]');if(!b||b.getAttribute('aria-selected')==='true')return;
-    state.age=b.dataset.age;$('wc').querySelectorAll('.age [data-age]').forEach(c=>{c.setAttribute('aria-selected',c===b);c.tabIndex=c===b?0:-1});$('stp').innerHTML=steps(x,state.age)};
-  if(x.v)$('wc').querySelector('.age').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const t=[...$('wc').querySelectorAll('.age [data-age]')],i=t.indexOf(document.activeElement);
-    if(i<0)return;e.preventDefault();const n=t[(i+d+3)%3];n.click();n.focus()};
+  if(x.v)ageNav($('wc').querySelector('.age'),g=>{state.age=g;$('stp').innerHTML=steps(x,g)});
   if(a.t)TOOLS[id]($('tool'));else if(JR[id])stopTool=journal($('jr'),id);
   if(!a.t&&ALSND[id]){const s=stopTool,d=sirens($('wc'),ALSND[id]);stopTool=()=>{s();d()}}
   w.classList.add('on');$('home').inert=true;
   if(push){w.scrollTop=0;$('back').focus({preventScroll:true})}
   if(push&&location.hash.slice(1)!==id)location.hash=id;
 }
-const ages=(x,g)=>x.v?`<div class="agew"><p class="agt" id="agt">${T.AGE.t}</p><div class="seg age" role="tablist" aria-labelledby="agt">${['a','e','b'].map(k=>`<button type="button" role="tab" data-age="${k}" aria-selected="${k===g}" aria-controls="stp" tabindex="${k===g?0:-1}"><span>${T.AGE[k][0]}</span><small>${T.AGE[k][1]}</small></button>`).join('')}</div></div>`:'';
+const ageTabs=(g,ctl)=>`<div class="agew"><p class="agt" id="agt">${T.AGE.t}</p><div class="seg age" role="tablist" aria-labelledby="agt">${['a','e','b'].map(k=>`<button type="button" role="tab" data-age="${k}" aria-selected="${k===g}" aria-controls="${ctl}" tabindex="${k===g?0:-1}"><span>${T.AGE[k][0]}</span><small>${T.AGE[k][1]}</small></button>`).join('')}</div></div>`;
+const ages=(x,g)=>x.v?ageTabs(g,'stp'):'';
+/* clic et flèches gauche/droite sur les onglets d'âge */
+function ageNav(box,pick){
+  if(!box)return;
+  box.onclick=e=>{const b=e.target.closest('[data-age]');if(!b||b.getAttribute('aria-selected')==='true')return;
+    box.querySelectorAll('[data-age]').forEach(c=>{c.setAttribute('aria-selected',c===b);c.tabIndex=c===b?0:-1});pick(b.dataset.age)};
+  box.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d)return;const t=[...box.querySelectorAll('[data-age]')],i=t.indexOf(document.activeElement);
+    if(i<0)return;e.preventDefault();const n=t[(i+d+3)%3];n.click();if(n.isConnected)n.focus()};
+}
 function steps(x,g='a'){
   const u=T.ui,hd=x.v?`${u.todo} — ${T.AGE[g][0]}`:u.todo;
   if(g!=='a'&&x.v&&x.v[g])x={...x,...x.v[g]};
@@ -426,34 +432,42 @@ async function shrink(file,max=1600){
   cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
   return new Promise(r=>cv.toBlob(r,'image/jpeg',.85))}
 /* Bilan rapide : réagit ? respire ? saigne ? -> ce qu'il faut faire tout de suite */
-let BA={a:{},h:[],t:0};
+let BA={a:{},h:[],t:0,g:'a'};
 const BRES={arret:['k3','arret-cardiaque',['arret-cardiaque','hemorragie']],plsSang:['k3','hemorragie',['hemorragie','inconscient','arret-cardiaque']],pls:['k2','inconscient',['inconscient','arret-cardiaque']],
   respSang:['k3','hemorragie',['hemorragie','respiration','etouffement']],resp:['k2','respiration',['respiration','etouffement','allergie']],sang:['k3','hemorragie',['hemorragie','traumatisme']],ok:['k1',null,['infarctus','avc','traumatisme','inconscient']]};
 const TOOLS={
 bilan(el){
-  const B=T.B;if(Date.now()-BA.t>15*60e3)BA={a:{},h:[],t:0};
+  const B=T.B;if(Date.now()-BA.t>15*60e3)BA={a:{},h:[],t:0,g:'a'};
   let stopJ=()=>{};
   const a=()=>BA.a;
   const next=x=>x.c==null?'c':x.r==null?'r':(x.c===0&&x.r===0)?'':x.s==null?'s':'';
   const res=x=>x.c===0?(x.r===0?'arret':x.s?'plsSang':'pls'):x.r?(x.s?'sang':'ok'):(x.s?'respSang':'resp');
   const chips=x=>`<div class="bsum">${BA.h.map(k=>`<span>${k==='r'&&!x.r?(x.c?B.a.r0c:B.a.r0u):B.a[k+x[k]]}</span>`).join('')}</div>`;
   const go=()=>{const h=$('bqt');if(h)h.focus()};
+  /* textes selon l'âge : B.V.e / B.V.b remplacent les textes adultes qui changent */
+  const V=()=>B.V&&B.V[BA.g]||{};
+  const rx=c=>({...B.R[c],...(V().R&&V().R[c]||{})});
+  const stl=st=>st.map(s=>{const[t,d]=s.split('|');return`<li><div><b>${t}</b><span>${d}</span></div></li>`}).join('');
   const render=()=>{
     stopJ();stopJ=()=>{};
-    const x=a(),k=next(x);
+    const x=a(),k=next(x),v=V();
     if(k){
-      const u=x.c===0,q={c:[B.q1,B.h1,B.y1,B.n1],r:[B.q2,u?B.h2u:B.h2c,B.y2,u?B.n2u:B.n2c],s:[B.q3,B.h3,B.y3,B.n3]}[k];
-      el.innerHTML=`<div class="bq">${k==='c'?`<p class="bsafe">${B.safe}</p>`:''}<p class="bstep">${B.step.replace('{n}',BA.h.length+1)}</p><h3 id="bqt" tabindex="-1">${q[0]}</h3><p class="bhelp">${q[1]}</p><div class="bans" id="bans"><button class="bbtn" type="button" data-v="1">${q[2]}</button><button class="bbtn" type="button" data-v="0">${q[3]}</button></div>${BA.h.length?chips(x)+`<button class="btn sm" id="bback" type="button">← ${B.back}</button>`:''}</div>`;
+      const u=x.c===0,q={c:[B.q1,v.h1||B.h1,B.y1,B.n1],r:[B.q2,u?v.h2u||B.h2u:B.h2c,B.y2,u?B.n2u:B.n2c],s:[B.q3,B.h3,B.y3,B.n3]}[k];
+      el.innerHTML=ageTabs(BA.g,'bqt')+`<div class="bq">${k==='c'?`<p class="bsafe">${B.safe}</p>`:''}<p class="bstep">${B.step.replace('{n}',BA.h.length+1)}</p><h3 id="bqt" tabindex="-1">${q[0]}</h3><p class="bhelp">${q[1]}</p><div class="bans" id="bans"><button class="bbtn" type="button" data-v="1">${q[2]}</button><button class="bbtn" type="button" data-v="0">${q[3]}</button></div>${BA.h.length?chips(x)+`<button class="btn sm" id="bback" type="button">← ${B.back}</button>`:''}</div>`;
       $('bans').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;x[k]=+b.dataset.v;BA.h.push(k);BA.t=Date.now();render();go()};
     }else{
-      const c=res(x),X=B.R[c],[lv,jid,links]=BRES[c];
-      el.innerHTML=`<div class="bres">${chips(x)}<h3 class="bt ${lv}" id="bqt" tabindex="-1">${X.t}</h3><a class="rcall hot" href="${tel(R.samu)}"><span>${T.nums[R.samu][0]}</span><strong>${R.samu}</strong></a><ol class="steps">${X.st.map(s=>{const[t,d]=s.split('|');return`<li><div><b>${t}</b><span>${d}</span></div></li>`}).join('')}</ol>${X.x?`<p class="tip">${X.x}</p>`:''}${c==='ok'?`<button class="btn main" id="bfind" type="button">${B.find}</button>`:''}${jid?'<section class="jr" id="jr"></section>':''}<h3>${B.more}</h3><div class="blinks" id="blinks">${[...links,'passer-alerte'].map(id=>`<button class="btn" type="button" data-go="${id}">${T.apps[id].n} →</button>`).join('')}</div><div class="row"><button class="btn sm" id="bback" type="button">← ${B.back}</button><button class="btn sm" id="bagain" type="button">${B.again}</button></div></div>`;
+      const c=res(x),X=rx(c),[lv,jid,links]=BRES[c];
+      el.innerHTML=ageTabs(BA.g,'bst')+`<div class="bres">${chips(x)}<h3 class="bt ${lv}" id="bqt" tabindex="-1">${X.t}</h3><a class="rcall hot" href="${tel(R.samu)}"><span>${T.nums[R.samu][0]}</span><strong>${R.samu}</strong></a><ol class="steps" id="bst">${stl(X.st)}</ol><p class="tip" id="bx"${X.x?'':' hidden'}>${X.x||''}</p>${c==='ok'?`<button class="btn main" id="bfind" type="button">${B.find}</button>`:''}${jid?'<section class="jr" id="jr"></section>':''}<h3>${B.more}</h3><div class="blinks" id="blinks">${[...links,'passer-alerte'].map(id=>`<button class="btn" type="button" data-go="${id}">${T.apps[id].n} →</button>`).join('')}</div><div class="row"><button class="btn sm" id="bback" type="button">← ${B.back}</button><button class="btn sm" id="bagain" type="button">${B.again}</button></div></div>`;
       if(jid)stopJ=journal($('jr'),jid);
-      $('blinks').onclick=e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go)};
-      $('bagain').onclick=()=>{BA={a:{},h:[],t:Date.now()};render();go()};
+      $('blinks').onclick=e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go,true,BA.g)};
+      $('bagain').onclick=()=>{BA={a:{},h:[],t:Date.now(),g:BA.g};render();go()};
       if(c==='ok')$('bfind').onclick=()=>{close();setTimeout(()=>{const q=$('q');q.scrollIntoView({block:'center'});q.focus()},60)};
     }
     if($('bback'))$('bback').onclick=()=>{const k=BA.h.pop();delete a()[k];render();go()};
+    /* changer d'âge : sur une question, on refait l'écran ; sur le résultat, seules les consignes changent (le rythme RCP continue) */
+    ageNav(el.querySelector('.age'),g=>{BA.g=g;BA.t=Date.now();
+      if(next(a())){render();el.querySelector('.age [aria-selected=true]').focus()}
+      else{const X=rx(res(a()));$('bst').innerHTML=stl(X.st);$('bx').innerHTML=X.x||'';$('bx').hidden=!X.x}});
   };
   render();
   stopTool=()=>stopJ();
@@ -624,7 +638,7 @@ kit(el){
 function start(d){
   if(d&&typeof d.q==='string'){state.q=d.q;$('q').value=d.q}
   applyLang();
-  $('fcard').onclick=()=>open('fiche');$('bilB').onclick=()=>{BA={a:{},h:[],t:0};open('bilan')};$('qm').onclick=dictate;
+  $('fcard').onclick=()=>open('fiche');$('bilB').onclick=()=>{BA={a:{},h:[],t:0,g:'a'};open('bilan')};$('qm').onclick=dictate;
   $('q').addEventListener('input',e=>{state.q=e.target.value;home()});
   $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('q').blur()}});
   $('qx').onclick=()=>{state.q='';$('q').value='';home();$('q').focus()};
