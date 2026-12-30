@@ -23,7 +23,7 @@ En français, allemand, italien, anglais et romanche.
 - **Applis utiles** : liens vers des applis et sites officiels qui complètent celle-ci (Alertswiss, MétéoSuisse, Rega, Defikarte.ch, cours des Samaritains) et explication pour devenir premier répondant. Les liens s'ouvrent seulement quand on les touche ; l'appli n'envoie rien.
 - **Sirènes d'alarme suisses** : un bouton fait entendre une imitation de l'alarme générale et de l'alarme-eau, pour savoir les reconnaître (son créé par l'appli, pas un enregistrement officiel).
 - **Brûlures par degré** : que faire selon la gravité (1er, 2e, 3e degré) et quand appeler le 144.
-- **Fiche médicale chiffrée** : protégée par un code choisi par la personne.
+- **Fiche médicale chiffrée** : protégée par un code choisi par la personne. *Cachée pour l'instant* : elle n'apparaît plus dans l'appli, mais ce qui a déjà été enregistré reste sur le téléphone.
 
 ## Installer l'appli sur son téléphone
 

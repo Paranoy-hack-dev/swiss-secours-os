@@ -127,7 +127,7 @@ window.L.en.S={ph:'Describe what is happening…',hint:'Type what you see or fee
 Object.assign(window.L.en.apps,{
 'infarctus':{n:'Chest pain',k:'heart attack cardiac chest pain',
 s:'Pain, tightness or pressure in the chest lasting more than a few minutes, sometimes spreading to the arm, jaw, back or stomach. It may be a heart attack.',
-st:['Call 144 immediately|Do not wait for it to pass. Say “chest pain”.','Let the person rest|Sitting or half sitting, in whatever position they breathe best. Loosen collar and belt.','Stay with them|Watch their consciousness and breathing. If they have prescribed heart medication, help them take it as directed.','Prepare for the rescuers|Open the door, keep pets away, have their medication list ready (My medical card).','They stop responding and are not breathing normally|Start CPR and send someone for a defibrillator.'],
+st:['Call 144 immediately|Do not wait for it to pass. Say “chest pain”.','Let the person rest|Sitting or half sitting, in whatever position they breathe best. Loosen collar and belt.','Stay with them|Watch their consciousness and breathing. If they have prescribed heart medication, help them take it as directed.','Prepare for the rescuers|Open the door, keep pets away, have their medication list ready.','They stop responding and are not breathing normally|Start CPR and send someone for a defibrillator.'],
 no:['Let them walk or climb stairs','Drive them to hospital yourself','Give any medicine without advice from 144'],
 tip:'In women, older people and people with diabetes, the signs can be subtle: breathlessness, nausea, extreme tiredness, stomach or back pain.'},
 'respiration':{n:'Breathing difficulty',k:'asthma breathing breath breathless',

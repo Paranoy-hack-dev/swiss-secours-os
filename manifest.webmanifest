@@ -19,7 +19,6 @@
   ],
   "shortcuts": [
     {"name": "Arrêt cardiaque", "url": "./#arret-cardiaque", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
-    {"name": "Ma fiche médicale", "url": "./#fiche", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
     {"name": "Numéros d'urgence", "url": "./#numeros", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
   ]
 }
