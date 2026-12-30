@@ -271,3 +271,7 @@ window.L.it.B.V={"e": {"R": {"arret": {"st": ["Chiamate subito il 144|Vivavoce a
 (function(S,a){for(const k in a)S[k]=(S[k]?S[k]+', ':'')+a[k]})(window.L.it.SY,{inconscient:"il bambino non reagisce ma respira, non reagisce ma respira, non risponde ma respira, svenuto ma respira",noyade:"vasca da bagno, nella vasca",convulsions:"convulsione febbrile, convulsioni febbrili, il lattante ha le convulsioni"});
 /* Bandeau TEST de l'accueil (sans « non officielle », avec rappel de mise à jour) et merci au sponsor dans le carré du bas */
 window.L.it.BETA.homeT="Versione di prova";window.L.it.BETA.upd="(Ricordatevi di ricaricare o chiudere l'app perché si aggiorni.)";window.L.it.SL="Grazie allo sponsor che fa vivere l'app";
+/* Fiche médicale cachée pour l'instant : la page Confidentialité n'en parle plus
+   (sections chiffrement, code oublié, infos sans code, garder la fiche, code long retirées ; phrase sur la dictée raccourcie).
+   Pour la remettre avec la fiche : supprimer ce bloc. */
+window.L.it.PV=window.L.it.PV.slice(0,4);window.L.it.PV[1]=window.L.it.PV[1].replace(' La scheda medica non viene mai dettata né inviata.','');

@@ -272,3 +272,7 @@ window.L.rm.B.V={"e": {"R": {"arret": {"st": ["Telefonar ussa al 144|Cun autpled
 (function(S,a){for(const k in a)S[k]=(S[k]?S[k]+', ':'')+a[k]})(window.L.rm.SY,{inconscient:"il poppin na reagescha betg ma respira, na reagescha betg ma respira",noyade:"bogn, en il bogn",convulsions:"convulsiun cun fevra, convulsiuns cun fevra, il poppin ha convulsiuns"});
 /* Bandeau TEST de l'accueil (sans « non officielle », avec rappel de mise à jour) et merci au sponsor dans le carré du bas */
 window.L.rm.BETA.homeT="Versiun da test";window.L.rm.BETA.upd="(Chargiar da nov u serrar l'app, per ch'ella vegnia actualisada.)";window.L.rm.SL="Grazia al sponsur che fa viver l'app";
+/* Fiche médicale cachée pour l'instant : la page Confidentialité n'en parle plus
+   (sections chiffrement, code oublié, infos sans code, garder la fiche, code long retirées ; phrase sur la dictée raccourcie).
+   Pour la remettre avec la fiche : supprimer ce bloc. */
+window.L.rm.PV=window.L.rm.PV.slice(0,4);window.L.rm.PV[1]=window.L.rm.PV[1].replace(' La carta medicala na vegn mai dictada ni tramessa.','');

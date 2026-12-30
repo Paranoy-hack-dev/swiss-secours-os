@@ -272,3 +272,7 @@ window.L.fr.B.V={"e": {"R": {"arret": {"st": ["Appelez le 144 maintenant|Haut-pa
 (function(S,a){for(const k in a)S[k]=(S[k]?S[k]+', ':'')+a[k]})(window.L.fr.SY,{inconscient:"bebe ne reagit plus mais respire, enfant ne reagit plus mais respire, ne reagit plus mais respire, ne reagit pas mais respire, ne repond pas mais respire",noyade:"baignoire, dans le bain, dans la baignoire",convulsions:"convulsion fievre, convulsion febrile, crise febrile, convulse avec de la fievre, bebe convulse"});
 /* Bandeau TEST de l'accueil (sans « non officielle », avec rappel de mise à jour) et merci au sponsor dans le carré du bas */
 window.L.fr.BETA.homeT="Version test";window.L.fr.BETA.upd="(Pensez à recharger ou à fermer l'appli pour qu'elle se mette à jour.)";window.L.fr.SL="Merci au sponsor de faire vivre l'appli";
+/* Fiche médicale cachée pour l'instant : la page Confidentialité n'en parle plus
+   (sections chiffrement, code oublié, infos sans code, garder la fiche, code long retirées ; phrase sur la dictée raccourcie).
+   Pour la remettre avec la fiche : supprimer ce bloc. */
+window.L.fr.PV=window.L.fr.PV.slice(0,4);window.L.fr.PV[1]=window.L.fr.PV[1].replace(" La fiche médicale n'est jamais dictée ni envoyée.",'');

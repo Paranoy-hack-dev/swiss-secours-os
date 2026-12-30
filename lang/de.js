@@ -271,3 +271,7 @@ window.L.de.B.V={"e": {"R": {"arret": {"st": ["Rufen Sie jetzt 144 an|Lautsprech
 (function(S,a){for(const k in a)S[k]=(S[k]?S[k]+', ':'')+a[k]})(window.L.de.SY,{inconscient:"baby reagiert nicht aber atmet, kind reagiert nicht aber atmet, reagiert nicht aber atmet, bewusstlos aber atmet",noyade:"in der badewanne, im bad",convulsions:"fieberkrampf, fieberkrampfe, krampf mit fieber, baby krampft"});
 /* Bandeau TEST de l'accueil (sans « non officielle », avec rappel de mise à jour) et merci au sponsor dans le carré du bas */
 window.L.de.BETA.homeT="Testversion";window.L.de.BETA.upd="(Denken Sie daran, die App neu zu laden oder zu schliessen, damit sie sich aktualisiert.)";window.L.de.SL="Danke dem Sponsor, der die App am Leben hält";
+/* Fiche médicale cachée pour l'instant : la page Confidentialité n'en parle plus
+   (sections chiffrement, code oublié, infos sans code, garder la fiche, code long retirées ; phrase sur la dictée raccourcie).
+   Pour la remettre avec la fiche : supprimer ce bloc. */
+window.L.de.PV=window.L.de.PV.slice(0,4);window.L.de.PV[1]=window.L.de.PV[1].replace(' Der Notfallpass wird nie diktiert oder gesendet.','');

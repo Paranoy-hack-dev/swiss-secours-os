@@ -271,3 +271,7 @@ window.L.en.B.V={"e": {"R": {"arret": {"st": ["Call 144 now|Phone on speaker. Sa
 (function(S,a){for(const k in a)S[k]=(S[k]?S[k]+', ':'')+a[k]})(window.L.en.SY,{inconscient:"baby not responding but breathing, child not responding but breathing, unresponsive but breathing, not responding but breathing, unconscious but breathing",noyade:"bath, bathtub, in the bath",convulsions:"febrile seizure, febrile convulsion, fever fit, baby having a seizure"});
 /* Bandeau TEST de l'accueil (sans « non officielle », avec rappel de mise à jour) et merci au sponsor dans le carré du bas */
 window.L.en.BETA.homeT="Test version";window.L.en.BETA.upd="(Remember to reload or close the app so that it updates.)";window.L.en.SL="Thank you to the sponsor who keeps the app going";
+/* Fiche médicale cachée pour l'instant : la page Confidentialité n'en parle plus
+   (sections chiffrement, code oublié, infos sans code, garder la fiche, code long retirées ; phrase sur la dictée raccourcie).
+   Pour la remettre avec la fiche : supprimer ce bloc. */
+window.L.en.PV=window.L.en.PV.slice(0,4);window.L.en.PV[1]=window.L.en.PV[1].replace(' Your medical card is never dictated or sent.','');
