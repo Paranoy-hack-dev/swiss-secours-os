@@ -86,6 +86,28 @@ svg.g .f{fill:currentColor;stroke:none}
 .app:hover{background:rgba(255,255,255,.1)}
 .ico{width:64px;height:64px;border-radius:18px;background:var(--tile);display:grid;place-items:center;box-shadow:0 6px 14px rgba(40,0,6,.28),inset 0 -3px 0 rgba(0,0,0,.08)}
 .ico svg{width:40px;height:40px}
+/* Halo des icônes : discret et permanent en mode sombre (tuiles foncées), invisible en mode clair.
+   Il s'allume un peu quand le reflet de lumière passe (voir .shine et paintBg dans js/app.js). */
+:root{--h0:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--h0:.7}}
+:root[data-theme=dark]{--h0:.7}
+.folder .ico,.folder h2 .fi{position:relative}
+.folder .ico::after,.folder h2 .fi::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--h0);
+  box-shadow:0 0 0 1px rgba(255,255,255,.3),0 0 16px 2px rgba(255,255,255,.28);
+  box-shadow:0 0 0 1px light-dark(rgba(255,255,255,.7),color-mix(in srgb,currentColor 50%,transparent)),0 0 16px 2px light-dark(rgba(255,255,255,.5),color-mix(in srgb,currentColor 38%,transparent))}
+/* Reflet : une bande de lumière très légère descend lentement le long de l'accueil, puis une pause.
+   Seulement si le téléphone ne demande pas moins d'animations ; à l'arrêt pendant une recherche et quand une fiche est ouverte.
+   N'anime que transform et opacity (fait par la carte graphique, sans travail pour la page). */
+.shine{position:absolute;inset:0;z-index:3;overflow:hidden;overflow:clip;pointer-events:none;display:none}
+.shine i{position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(168deg,transparent 28%,rgba(255,255,255,.09) 50%,transparent 72%);transform:translateY(-100%);will-change:transform}
+@media(prefers-reduced-motion:no-preference){
+  #home.fx .shine{display:block}
+  #home.fx .shine i{animation:shine var(--sc,10s) linear infinite}
+  #home.fx .folder .ico::after,#home.fx .folder h2 .fi::after{animation:halo var(--sc,10s) ease-in-out var(--hd,0s) infinite}
+  #home[inert] .shine i,#home[inert] .folder .ico::after,#home[inert] .folder h2 .fi::after{animation-play-state:paused}
+}
+@keyframes shine{0%{transform:translateY(-100%)}55%,100%{transform:translateY(var(--sh,3000px))}}
+@keyframes halo{0%,12%,100%{opacity:var(--h0)}5%{opacity:1}}
 .app span{font-size:14px;font-weight:600;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .none{display:none;text-align:center;padding:28px 12px;font-size:18px}
 .note{font-size:14px;text-align:center;margin:26px auto 0;max-width:640px}
@@ -361,6 +383,7 @@ details.sec ul{margin:4px 0 0;padding-left:20px;color:var(--soft);display:grid;g
 </head>
 <body>
 <div id="home">
+  <div class="shine" aria-hidden="true"><i></i></div>
   <!-- Silhouette de ville, fixe en bas de l'écran ; le dégradé de fond est sur #home -->
   <svg id="wall" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <g fill="#000" opacity=".16"><path d="M0 800V640h70v-40h50v60h40V560h80v90h30v-50h60v110h50V590h30v-30h40v30h30v120h60v-80h80v100h40V600h70v-40h30v40h40v170h40v-90h60v60h50V590h90v120h40v-70h60v160z"/></g>

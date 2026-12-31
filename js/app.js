@@ -117,11 +117,19 @@ function home(){
 const OKLAB=CSS.supports('background-image','linear-gradient(in oklab 180deg,red,blue)');
 function paintBg(){
   const h=$('home'),fs=$('folders').hidden?[]:[...$('folders').querySelectorAll('.folder')];
+  h.classList.toggle('fx',fs.length>0);
   if(!fs.length){h.style.backgroundImage='';return}
   const y0=h.getBoundingClientRect().top,H=h.scrollHeight,st=[];
   fs.forEach((f,i)=>{const r=f.getBoundingClientRect(),T=Math.min(150,r.height/3),c=`var(--bg-${f.dataset.cat})`;
     st.push(`${c} ${i?Math.round(r.top-y0+T):0}px`,`${c} ${i<fs.length-1?Math.round(r.bottom-y0-T):H}px`)});
   h.style.backgroundImage=`linear-gradient(${OKLAB?'in oklab ':''}180deg,${st.join(',')})`;
+  /* Reflet : la bande (420 px) descend à 650 px/s pendant 55 % du cycle. Chaque halo s'allume quand le milieu de la bande passe sur lui. */
+  const B=420,C=Math.max(8,(H+B)/650/.55);
+  h.style.setProperty('--sc',C.toFixed(2)+'s');h.style.setProperty('--sh',H+'px');
+  $('folders').querySelectorAll('.ico,.fi').forEach(e=>{const r=e.getBoundingClientRect(),y=r.top-y0+r.height/2;
+    e.style.setProperty('--hd',((y+B/2)/(H+B)*.55*C-1.05*C).toFixed(2)+'s')});  /* délai négatif (un cycle plus tôt, même moment) : l'animation tourne tout de suite, sans travail au démarrage */
+  /* Tout part du même instant, pour que les halos restent calés sur la bande */
+  if(h.getAnimations)requestAnimationFrame(()=>h.getAnimations({subtree:true}).forEach(a=>{if(a.animationName==='shine'||a.animationName==='halo')a.startTime=0}));
 }
 /* Confirmation avant tout appel */
 function ask(a){
