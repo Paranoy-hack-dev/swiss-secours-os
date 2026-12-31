@@ -15,6 +15,7 @@ En français, allemand, italien, anglais et romanche.
 
 - **Bilan rapide** pour les situations graves : 3 questions (réagit ? respire normalement ? saigne beaucoup ?), puis directement ce qu'il faut faire : massage cardiaque, position latérale de sécurité, compression, garrot…
 - **Recherche par symptômes**, à taper ou à dicter : on décrit avec ses mots ce qui se passe, même en phrases en vrac (« mal à la poitrine », « vite il est tombé et il respire plus », « mein Kind hat etwas verschluckt », « chest pain »…) et l'appli propose les bonnes fiches, dans les 5 langues, même avec des fautes de frappe. Elle ne comprend pas tout : sans résultat clair, appelez le 144.
+- **Ma position** : un bouton sous le Bilan rapide affiche la latitude, la longitude et les coordonnées suisses que donne le GPS du téléphone, sans Internet, pour les lire aux secours. La position n'est demandée qu'au toucher, et elle n'est ni envoyée ni enregistrée.
 - **27 fiches illustrées** étape par étape : arrêt cardiaque, douleur à la poitrine, AVC, étouffement, noyade, malaise diabétique, hémorragie, brûlure, allergie, dangers en montagne, incendie, fuite de gaz…
 - **Heures pour les secours** : des boutons notent l'heure de chaque geste (secours appelés, massage commencé, garrot posé…), avec des minuteurs (crise de convulsions, refroidissement d'une brûlure) et le rythme du massage cardiaque.
 - **Numéros d'urgence suisses** avec confirmation avant l'appel.
