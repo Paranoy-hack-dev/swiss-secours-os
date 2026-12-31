@@ -464,7 +464,8 @@ bilan(el){
     stopJ();stopJ=()=>{};
     const x=a(),k=next(x),v=V();
     if(k){
-      const u=x.c===0,q={c:[B.q1,v.h1||B.h1,B.y1,B.n1],r:[B.q2,u?v.h2u||B.h2u:B.h2c,B.y2,u?B.n2u:B.n2c],s:[B.q3,B.h3,B.y3,B.n3]}[k];
+      /* Questions et aides : version Enfant ou Bébé si elle existe (B.V), sinon celle des adultes */
+      const u=x.c===0,Q=n=>v[n]??B[n],q={c:[Q('q1'),Q('h1'),Q('y1'),Q('n1')],r:[Q('q2'),Q(u?'h2u':'h2c'),Q('y2'),Q(u?'n2u':'n2c')],s:[Q('q3'),Q('h3'),Q('y3'),Q('n3')]}[k];
       el.innerHTML=ageTabs(BA.g,'bqt')+`<div class="bq">${k==='c'?`<p class="bsafe">${B.safe}</p>`:''}<p class="bstep">${B.step.replace('{n}',BA.h.length+1)}</p><h3 id="bqt" tabindex="-1">${q[0]}</h3><p class="bhelp">${q[1]}</p><div class="bans" id="bans"><button class="bbtn" type="button" data-v="1">${q[2]}</button><button class="bbtn" type="button" data-v="0">${q[3]}</button></div>${BA.h.length?chips(x)+`<button class="btn sm" id="bback" type="button">← ${B.back}</button>`:''}</div>`;
       $('bans').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;x[k]=+b.dataset.v;BA.h.push(k);BA.t=Date.now();render();go()};
     }else{
