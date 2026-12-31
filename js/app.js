@@ -224,7 +224,7 @@ function ageNav(box,pick){
 function steps(x,g='a'){
   const u=T.ui,hd=x.v?`${u.todo} — ${T.AGE[g][0]}`:u.todo;
   if(g!=='a'&&x.v&&x.v[g])x={...x,...x.v[g]};
-  const lv=x.lv?`<section class="lv"><h3>${x.lvT}</h3><div class="lvg">${x.lv.map((l,i)=>`<article class="lv${i+1}"><h4>${l.t}</h4><p><small>${x.lvS}</small>${l.g}</p><p><small>${x.lvA}</small>${l.d}</p></article>`).join('')}</div></section>`:'';
+  const lv=x.lv?`<section class="lv"><h3>${x.lvT}</h3><div class="lvg">${x.lv.map((l,i)=>`<article class="${x.lvN?'lvn':'lv'+(i+1)}"><h4>${l.t}</h4><p><small>${x.lvS}</small>${l.g}</p><p><small>${x.lvA}</small>${l.d}</p></article>`).join('')}</div></section>`:'';
   const call=x.call?`<div class="callbox"><h3>${x.callT}</h3><ul>${x.call.map(c=>`<li>${c}</li>`).join('')}</ul><a class="rcall hot" href="${tel(R.samu)}"><span>${T.nums[R.samu][0]}</span><strong>${R.samu}</strong></a></div>`:'';
   const no=x.no?`<div class="no"><h3>${u.no}</h3><ul>${x.no.map(n=>`<li>${n}</li>`).join('')}</ul></div>`:'';  /* lvEnd : les niveaux viennent après « À ne pas faire » */
   return`<h3>${hd}</h3><ol class="steps">${x.st.map(s=>{const[t,d]=s.split('|');return`<li><div><b>${t}</b><span>${d}</span></div></li>`}).join('')}</ol>${x.lvEnd?no+lv+call:lv+call+no}${x.tip?`<p class="tip">${x.tip}</p>`:''}<p class="legal">${u.legal}</p>`;
