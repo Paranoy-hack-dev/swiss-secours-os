@@ -109,7 +109,19 @@ function home(){
   if(q)return results();
   $('folders').innerHTML=CATS.map(c=>{
     const list=APPS.filter(a=>a.c===c);
-    return`<section class="folder"><h2><span class="fi" style="color:var(--${c})">${svg(CATI[c])}</span><span>${T.cats[c][0]} <small>${T.cats[c][1]}</small></span></h2><div class="grid">${list.map(a=>`<button class="app" type="button" data-id="${a.id}"><span class="ico" style="color:var(--${a.c})">${svg(a.g)}</span><span>${T.apps[a.id].n}</span></button>`).join('')}</div></section>`}).join('');
+    return`<section class="folder" data-cat="${c}"><h2><span class="fi" style="color:var(--${c})">${svg(CATI[c])}</span><span>${T.cats[c][0]} <small>${T.cats[c][1]}</small></span></h2><div class="grid">${list.map(a=>`<button class="app" type="button" data-id="${a.id}"><span class="ico" style="color:var(--${a.c})">${svg(a.g)}</span><span>${T.apps[a.id].n}</span></button>`).join('')}</div></section>`}).join('');
+  paintBg();
+}
+/* Fond de l'accueil : la couleur suit la rubrique qu'on regarde (rouge en haut et pour Premiers secours, puis Outils,
+   Risques et catastrophes, À la maison), avec un long fondu entre deux rubriques. Recalculé quand la page change de taille. */
+const OKLAB=CSS.supports('background-image','linear-gradient(in oklab 180deg,red,blue)');
+function paintBg(){
+  const h=$('home'),fs=$('folders').hidden?[]:[...$('folders').querySelectorAll('.folder')];
+  if(!fs.length){h.style.backgroundImage='';return}
+  const y0=h.getBoundingClientRect().top,H=h.scrollHeight,st=[];
+  fs.forEach((f,i)=>{const r=f.getBoundingClientRect(),T=Math.min(150,r.height/3),c=`var(--bg-${f.dataset.cat})`;
+    st.push(`${c} ${i?Math.round(r.top-y0+T):0}px`,`${c} ${i<fs.length-1?Math.round(r.bottom-y0-T):H}px`)});
+  h.style.backgroundImage=`linear-gradient(${OKLAB?'in oklab ':''}180deg,${st.join(',')})`;
 }
 /* Confirmation avant tout appel */
 function ask(a){
@@ -636,6 +648,7 @@ kit(el){
 
 /* ---------- Démarrage ---------- */
 function start(d){
+  if(window.ResizeObserver)new ResizeObserver(()=>paintBg()).observe($('home'));
   if(d&&typeof d.q==='string'){state.q=d.q;$('q').value=d.q}
   applyLang();
   $('fcard').onclick=()=>open('fiche');$('bilB').onclick=()=>{BA={a:{},h:[],t:0,g:'a'};open('bilan')};$('qm').onclick=dictate;
