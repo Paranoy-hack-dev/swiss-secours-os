@@ -123,39 +123,6 @@ function paintBg(){
     st.push(`${c} ${i?Math.round(r.top-y0+T):0}px`,`${c} ${i<fs.length-1?Math.round(r.bottom-y0-T):H}px`)});
   h.style.backgroundImage=`linear-gradient(${OKLAB?'in oklab ':''}180deg,${st.join(',')})`;
 }
-/* Ma position : GPS du téléphone, qui marche sans Internet. Demandée seulement quand on touche le bouton ;
-   affichée à l'écran, jamais envoyée ni enregistrée. Le GPS affine pendant 90 s au plus, puis s'arrête. */
-const GEO={w:null,p:null,e:'',k:0};
-const lv95=(la,lo)=>{const p=(la*3600-169028.66)/1e4,l=(lo*3600-26782.5)/1e4;  /* formule approchée de swisstopo, environ 1 m */
-  return[2600072.37+211455.93*l-10938.51*l*p-.36*l*p*p-44.54*l*l*l,1200147.07+308807.95*p+3745.25*l*l+76.63*p*p-194.56*l*l*p+119.79*p*p*p]};
-const grp=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
-function geoStop(){if(GEO.w!==null){navigator.geolocation.clearWatch(GEO.w);GEO.w=null}clearTimeout(GEO.k)}
-function geoText(){const c=GEO.p.coords;let t=c.latitude.toFixed(5)+', '+c.longitude.toFixed(5)+' (± '+Math.round(c.accuracy)+' m)';
-  if(GEO.ch)t+=' · CH '+GEO.ch;return t}
-function geoShow(){
-  const G=T.GEO,o=$('geoO'),p=GEO.p;txt('geoL',G.btn);
-  if(!p){o.hidden=!(GEO.w!==null||GEO.e);o.innerHTML=GEO.e?`<p>${G[GEO.e]}</p>`:`<p>${G.wait}</p>`;return}
-  const c=p.coords,la=c.latitude,lo=c.longitude,d=v=>Math.abs(v).toFixed(5)+'°';
-  const sub=[G.acc.replace('{m}',Math.round(c.accuracy))];
-  if(c.altitude!=null&&isFinite(c.altitude))sub.push(G.alt.replace('{a}',Math.round(c.altitude)));
-  sub.push(G.at.replace('{t}',new Date(p.timestamp).toLocaleTimeString({fr:'fr-CH',de:'de-CH',it:'it-CH',en:'en-GB',rm:'de-CH'}[lang]||'fr-CH',{hour:'2-digit',minute:'2-digit'})));
-  GEO.ch=la>45.7&&la<47.9&&lo>5.8&&lo<10.6?lv95(la,lo).map(grp).join(' / '):'';
-  o.hidden=false;
-  o.innerHTML=`<p class="gxy">${la<0?'S':'N'} ${d(la)} &nbsp;${lo<0?'W':'E'} ${d(lo)}</p><p class="gsub">${sub.join(' · ')}${GEO.ch?`<br>${G.ch} ${GEO.ch}`:''}</p>`
-   +`${GEO.e?`<p class="gsub">${G[GEO.e]}</p>`:GEO.w!==null?`<p class="gsub">${G.better}</p>`:''}`
-   +`<p class="gbtn"><button type="button" data-g="copy">${G.copy}</button><button type="button" data-g="again">${G.again}</button></p><p class="gnote">${G.note}</p>`;
-}
-function geoStart(){
-  geoStop();GEO.e='';
-  if(!navigator.geolocation){GEO.e='unsup';geoShow();return}
-  GEO.w=navigator.geolocation.watchPosition(p=>{
-      if(!GEO.p||p.coords.accuracy<=GEO.p.coords.accuracy||p.timestamp-GEO.p.timestamp>20000)GEO.p=p;GEO.e='';
-      if(p.coords.accuracy<=15)geoStop();geoShow()},
-    e=>{GEO.e=e.code===1?(window.self!==window.top?'frame':'denied'):'none';if(e.code===1||!GEO.p)geoStop();geoShow()},
-    {enableHighAccuracy:true,maximumAge:0,timeout:90000});
-  GEO.k=setTimeout(()=>{geoStop();if(!GEO.p&&!GEO.e)GEO.e='none';geoShow()},90000);
-  geoShow();
-}
 /* Confirmation avant tout appel */
 function ask(a){
   const n=a.getAttribute('href').slice(4),S=T.S;
@@ -169,7 +136,7 @@ function dock(){
 }
 /* Tuiles de l'accueil : bilan rapide et fiche médicale (à la place de l'heure) */
 function fcard(){
-  txt('bilT',T.apps.bilan.n);txt('bilS',T.B.tile);txt('proT',T.PR.home);txt('tstripT',T.BETA.homeT);txt('tstripU',T.BETA.upd);txt('tstripS',T.BETA.home);txt('slotT',T.SL);geoShow();
+  txt('bilT',T.apps.bilan.n);txt('bilS',T.B.tile);txt('proT',T.PR.home);txt('tstripT',T.BETA.homeT);txt('tstripU',T.BETA.upd);txt('tstripS',T.BETA.home);txt('slotT',T.SL);
   const H=T.H,pub=ld('sos.pub',null),sang=pub&&typeof pub.sang==='string'?pub.sang.trim():'';
   txt('fcT',T.apps.fiche.n);txt('fcS',ld('sos.vault',null)?H.ready:H.empty);
   const b=$('fcB');b.hidden=!sang;b.innerHTML=sang?`<small>${T.F.f.sang}</small>${esc(sang.slice(0,8))}`:'';
@@ -683,11 +650,6 @@ kit(el){
 
 /* ---------- Démarrage ---------- */
 function start(d){
-  $('geoB').onclick=geoStart;
-  $('geoO').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;
-    if(b.dataset.g==='again'){GEO.p=null;geoStart();return}
-    const t=geoText(),done=()=>{b.textContent=T.GEO.copied;setTimeout(()=>{b.textContent=T.GEO.copy},1600)};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>{});});
   if(window.ResizeObserver)new ResizeObserver(()=>paintBg()).observe($('home'));
   if(d&&typeof d.q==='string'){state.q=d.q;$('q').value=d.q}
   applyLang();
